@@ -29,10 +29,19 @@ for (const p of pages) {
 const urls = pages.filter((p) => p.sitemap !== false && !p.noindex);
 writeFileSync(join(root, 'sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-${urls.map((p) => `  <url><loc>${SITE.url}${p.url}</loc></url>`).join('\n')}
+${urls.map((p) => `  <url><loc>${SITE.url}${p.url}</loc><lastmod>${new Date().toISOString().slice(0, 10)}</lastmod><priority>${p.url === '/' ? '1.0' : p.url.split('/').length > 3 ? '0.6' : '0.8'}</priority></url>`).join('\n')}
 </urlset>
 `);
-writeFileSync(join(root, 'robots.txt'), `User-agent: *\nAllow: /\n\nSitemap: ${SITE.url}/sitemap.xml\n`);
+writeFileSync(join(root, 'robots.txt'), `User-agent: *\nAllow: /\nDisallow: /404.html\n\nSitemap: ${SITE.url}/sitemap.xml\n`);
+writeFileSync(join(root, 'site.webmanifest'), JSON.stringify({
+  name: 'Artirenov — Rénovation à Angers', short_name: 'Artirenov', lang: 'fr', start_url: '/', scope: '/', display: 'browser',
+  background_color: '#191919', theme_color: '#191919',
+  icons: [
+    { src: '/assets/icons/icon-192.png', sizes: '192x192', type: 'image/png' },
+    { src: '/assets/icons/icon-512.png', sizes: '512x512', type: 'image/png' },
+    { src: '/assets/icons/icon-maskable-512.png', sizes: '512x512', type: 'image/png', purpose: 'maskable' },
+  ],
+}, null, 2) + '\n');
 console.log(`${pages.length} pages générées`);
 
 // Espaces insécables avant ? ! : ; » et après « (uniquement dans le texte, hors balises, scripts et styles)

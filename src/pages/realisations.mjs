@@ -72,6 +72,7 @@ PROJECTS.forEach((p, i) => {
     title: `${p.title} — ${p.place}`,
     desc: `${p.title} à ${p.place} (${p.kind}) : une réalisation Artirenov, rénovation et aménagement livrés clés en main.`,
     hero: 'page',
+    og: p.hd ? `/assets/img/og/${p.hd}` : undefined,
     trail: [{ title: 'Réalisations', url: '/realisations/' }, { title: p.title, url }],
     render() {
       const facts = [['Lieu', p.place], ['Type de projet', p.kind], p.surface && ['Surface', p.surface], p.duree && ['Durée du chantier', p.duree], ['Catégorie', p.cats.filter((c) => c !== 'avant-apres').map((c) => CAT_LABEL[c]).join(', ')]].filter(Boolean);

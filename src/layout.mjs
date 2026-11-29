@@ -1,5 +1,5 @@
 // Gabarit partagé : header, méga menu, menu mobile, footer, cookies, enveloppe HTML.
-import { SITE, SERVICES, LEGAL_LINKS } from './site.mjs';
+import { SITE, SERVICES, LEGAL_LINKS, ZONES } from './site.mjs';
 import { PROJECTS, projectUrl, subtitle } from './data/projects.mjs';
 
 export const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
@@ -160,12 +160,17 @@ export function layout(page, body, breadcrumb = []) {
   const url = SITE.url + page.url;
   const title = page.url === '/' ? page.title : `${page.title} — Artirenov`;
   const ld = [];
+  const ogImg = SITE.url + (page.og || '/assets/img/og-default.jpg');
   if (page.url === '/') {
     ld.push({
-      '@context': 'https://schema.org', '@type': 'HomeAndConstructionBusiness', name: SITE.name, url: SITE.url,
-      telephone: '+33241773257', foundingDate: String(SITE.founded),
-      address: { '@type': 'PostalAddress', streetAddress: SITE.address.street, postalCode: SITE.address.zip, addressLocality: SITE.address.city, addressCountry: 'FR' },
+      '@context': 'https://schema.org', '@type': 'HomeAndConstructionBusiness', '@id': SITE.url + '/#entreprise',
+      name: SITE.name, url: SITE.url, image: ogImg, logo: SITE.url + '/assets/icons/icon-512.png',
+      description: page.desc, telephone: '+33241773257', foundingDate: String(SITE.founded), priceRange: '€€',
+      address: { '@type': 'PostalAddress', streetAddress: SITE.address.street, postalCode: SITE.address.zip, addressLocality: SITE.address.city, addressRegion: 'Pays de la Loire', addressCountry: 'FR' },
+      areaServed: ZONES.map((z) => ({ '@type': 'City', name: z })),
+      openingHoursSpecification: [{ '@type': 'OpeningHoursSpecification', dayOfWeek: ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday'] }],
     });
+    ld.push({ '@context': 'https://schema.org', '@type': 'WebSite', name: SITE.name, url: SITE.url, inLanguage: 'fr-FR', publisher: { '@id': SITE.url + '/#entreprise' } });
   }
   if (breadcrumb.length) {
     ld.push({
@@ -181,10 +186,21 @@ export function layout(page, body, breadcrumb = []) {
   <title>${esc(title)}</title>
   <meta name="description" content="${esc(page.desc)}">
   <meta name="theme-color" content="#191919">
-  ${page.noindex ? '<meta name="robots" content="noindex">' : `<link rel="canonical" href="${url}">`}
+  <meta name="color-scheme" content="light">
+  <meta name="format-detection" content="telephone=no">
+  <meta name="application-name" content="Artirenov"><meta name="apple-mobile-web-app-title" content="Artirenov">
+  <link rel="icon" href="/favicon.ico" sizes="48x48">
+  <link rel="icon" href="/assets/icons/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="/assets/icons/favicon-32.png" type="image/png" sizes="32x32">
+  <link rel="apple-touch-icon" href="/assets/icons/apple-touch-icon.png">
+  <link rel="mask-icon" href="/assets/icons/safari-pinned-tab.svg" color="#BA541A">
+  <link rel="manifest" href="/site.webmanifest">
+  ${page.noindex ? '<meta name="robots" content="noindex, follow">' : `<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1"><link rel="canonical" href="${url}">`}
   <meta property="og:type" content="website"><meta property="og:locale" content="fr_FR">
   <meta property="og:site_name" content="Artirenov"><meta property="og:title" content="${esc(title)}">
   <meta property="og:description" content="${esc(page.desc)}"><meta property="og:url" content="${url}">
+  <meta property="og:image" content="${ogImg}"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="Artirenov, rénovation à Angers et Trélazé">
+  <meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="${esc(title)}"><meta name="twitter:description" content="${esc(page.desc)}"><meta name="twitter:image" content="${ogImg}">
   <link rel="preload" href="/assets/fonts/dm-sans-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
   <script>document.documentElement.classList.add("js")</script>
   <link rel="stylesheet" href="/css/style.css">

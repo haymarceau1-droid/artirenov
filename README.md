@@ -73,3 +73,10 @@ node build.mjs
 ```
 
 Données : https://github.com/gregoiredavid/france-geojson (Licence Ouverte Etalab).
+
+## SEO & icônes
+
+- Favicons (`favicon.ico`, `assets/icons/*`), `site.webmanifest`, image de partage par défaut `assets/img/og-default.jpg` (1200×630) et une image par réalisation dans `assets/img/og/`.
+- `<head>` généré dans `src/layout.mjs` : title, description, canonical, robots, Open Graph, Twitter Card, JSON-LD (entreprise locale, WebSite, fil d’Ariane).
+- `sitemap.xml` (avec `lastmod`) et `robots.txt` générés par `node build.mjs`.
+- À valider : domaine définitif (`SITE.url` dans `src/site.mjs`), horaires, e-mail ; ajouter les profils sociaux dans `sameAs` quand ils existent.
