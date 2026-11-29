@@ -688,17 +688,17 @@ img.project__img{display:block;width:100%;height:auto;aspect-ratio:1920/900;obje
 @media (max-width:760px){.map__zlbl{font-size:26px;stroke-width:6}.map__lbl{font-size:15px}}
 
 /* ----- Bandeau cookies : fenêtre classique + mur de briques en construction au-dessus ----- */
-.cookies{position:fixed;left:var(--pad);bottom:20px;z-index:150;width:min(560px,calc(100% - var(--pad)*2));background:#fff;color:var(--ink);border-radius:24px;padding:28px;box-shadow:0 24px 60px -16px rgba(0,0,0,.4);display:grid;gap:12px}
+.cookies{position:fixed;left:var(--pad);bottom:20px;z-index:150;width:min(560px,calc(100% - var(--pad)*2));background:#fff;color:var(--ink);border-radius:0;padding:28px;filter:drop-shadow(0 20px 36px rgba(0,0,0,.35));display:grid;gap:12px}
 .cookies[hidden]{display:none}
 .cookies h2{font-size:22px;font-weight:600}
 .cookies p{color:var(--muted);font-size:15px;margin:0}
 .cookies__actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:8px}
-.cookies__wall{position:absolute;left:0;bottom:calc(100% + 2px);width:100%;max-width:728px;height:58px;display:block;overflow:hidden;pointer-events:none}
-.cookies__wall rect{fill:#fff}
+.cookies__wall{position:absolute;left:0;bottom:calc(100% - .5px);width:100%;max-width:728px;height:60px;display:block;overflow:hidden;pointer-events:none}
+.cookies__wall rect{fill:#fff;shape-rendering:crispEdges}
 .cookies:not([hidden]){animation:cookie-in .7s var(--ease) 1s both}
 .cookies:not([hidden]) .cookies__wall rect{animation:brick-in .55s var(--ease) both;animation-delay:calc(1.4s + var(--i,0) * 45ms)}
 @keyframes brick-in{from{opacity:0;transform:translateY(-14px)}to{opacity:1;transform:none}}
 .cookies.is-out{animation:cookie-out .38s var(--ease) both!important}
 @keyframes cookie-out{to{opacity:0;transform:translateY(32px)}}
-@media (max-width:760px){.cookies{left:12px;right:12px;width:auto;bottom:12px;padding:22px 20px}.cookies h2{font-size:20px}.cookies__actions{flex-direction:column}.cookies__actions .btn{width:100%;flex:none;justify-content:space-between}}
+@media (max-width:760px){.cookies{left:12px;right:12px;width:auto;bottom:12px;padding:22px 20px;border-radius:0}.cookies h2{font-size:20px}.cookies__actions{flex-direction:column}.cookies__actions .btn{width:100%;flex:none;justify-content:space-between}}
 @media (prefers-reduced-motion:reduce){.cookies:not([hidden]),.cookies:not([hidden]) .cookies__wall rect,.cookies.is-out{animation:none!important}}
