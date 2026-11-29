@@ -693,10 +693,8 @@ img.project__img{display:block;width:100%;height:auto;aspect-ratio:1920/900;obje
 .cookies h2{font-size:22px;font-weight:600}
 .cookies p{color:var(--muted);font-size:15px;margin:0}
 .cookies__actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:8px}
-.cookies__wall{position:absolute;left:0;bottom:calc(100% + 4px);width:100%;max-width:720px;height:62px;display:block;overflow:hidden;pointer-events:none}
-.cookies__wall rect{fill:var(--orange)}
-.cookies__wall .b2{fill:var(--orange-light)}
-.cookies__wall .b3{fill:var(--orange-dark)}
+.cookies__wall{position:absolute;left:0;bottom:calc(100% + 2px);width:100%;max-width:728px;height:58px;display:block;overflow:hidden;pointer-events:none}
+.cookies__wall rect{fill:#fff}
 .cookies:not([hidden]){animation:cookie-in .7s var(--ease) 1s both}
 .cookies:not([hidden]) .cookies__wall rect{animation:brick-in .55s var(--ease) both;animation-delay:calc(1.4s + var(--i,0) * 45ms)}
 @keyframes brick-in{from{opacity:0;transform:translateY(-14px)}to{opacity:1;transform:none}}
