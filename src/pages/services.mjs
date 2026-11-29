@@ -46,6 +46,9 @@ for (const [key, hub] of Object.entries(HUBS)) {
     render() {
       return `
 ${pageHero({ trail: this.trail, eyebrow: hub.eyebrow, title: hub.title, lead: hub.lead, ctas: btn('Demander un devis', '/contact/', 'file-text', 'primary') + btn('Voir les réalisations', `/realisations/?filtre=${hub.cat}`, 'images', 'outline') })}
+<section class="project"><div class="wrap">${hub.cat === 'particuliers'
+  ? `<img class="project__img" src="/assets/img/maison-habitation-hd.jpg" alt="Maison d’habitation rénovée par Artirenov à Angers" width="1920" height="900" fetchpriority="high">`
+  : `<img class="project__img" src="/assets/img/la-chapelle-hd.jpg" alt="Bar de nuit La Chapelle, aménagé par Artirenov à Angers" width="1920" height="900" fetchpriority="high">`}</div></section>
 ${pillars(hub.pillars)}
 <section class="section section--tight">
   <div class="wrap">

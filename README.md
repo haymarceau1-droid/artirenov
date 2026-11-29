@@ -20,26 +20,24 @@ python3 -m http.server 8080    # puis http://localhost:8080
 
 Pages (31) : accueil, Particuliers (+3), Professionnels (+4), Notre méthode, Réalisations (+ Avant/Après + 7 fiches projet), L'entreprise (+ Équipe, Recrutement), Contact & devis, Zones d'intervention, Mentions légales, Politique de confidentialité, Gestion des cookies, Déclaration d'accessibilité, Plan du site, 404.
 
-## Photos à ajouter dans `assets/img/`
+## Photos (`assets/img/`)
 
-Les photos ne sont pas dans le dépôt : elles ne sont pas récupérables depuis l'environnement de développement (Figma et artirenov.com y sont inaccessibles). Sans elles, des dégradés de repli s'affichent. Les noms ci-dessous sont déjà branchés dans `css/style.css` ; il suffit de déposer les fichiers (JPEG, ≤ 300 Ko après compression, ≥ 1920 px de large pour les `-hd`).
+Photos d'origine extraites du Figma « artirenov » (page Assets & composants) à leur pleine résolution, plus celles fournies par le client. JPEG qualité 90.
 
-Source : page « Assets & composants » du fichier Figma, calques à exporter en JPEG.
-
-| Fichier | Calque Figma | Utilisation |
+| Fichier | Taille | Utilisation |
 |---|---|---|
-| `joe-carpa-hd.jpg` | `hd-joecarpa-1` | Hero |
-| `joe-carpa.jpg` | `hd-joecarpa-2` | Galerie 01, méga menu |
-| `la-chapelle.jpg` | `g-k9-03` | Galerie 02 |
-| `immeuble-centre-ville.jpg` | `real-jeroboam` | Galerie 03 |
-| `maison-habitation.jpg` | `g-louboutin-03` | Galerie 04 |
-| `maison-habitation-hd.jpg` | `hd-louboutin-bandeau` | Bandeau plein écran |
-| `signature-bureaux.jpg` | `real-signature` | Galerie 05 |
-| `appartement-triplex.jpg` | `g-triplex-01` | Galerie 06 |
-| `appartement-triplex-hd.jpg` | `hd-triplex-bandeau` | Carte « Particuliers » |
-| `signature-detente.jpg` | `hd-signature-bandeau` | Galerie 07, carte « Professionnels », méga menu |
+| `joe-carpa-hd.jpg` | 1440×815 | Hero accueil, fiche Joe Carpa |
+| `joe-carpa.jpg`, `joe-carpa-2.jpg` | 960×720, 1280×640 | Carte 01, galerie Joe Carpa |
+| `la-chapelle-hd.jpg` | 1920×900 | Fiche La Chapelle, page Professionnels |
+| `la-chapelle.jpg`, `la-chapelle-2.jpg` | 800×600 | Carte 02, galerie |
+| `immeuble-centre-ville-hd.jpg` (+ `-2`, `-3`) | 1920×900 / 800×600 | Fiche immeuble, galerie |
+| `maison-habitation-hd.jpg` (+ `-2`, `-3`) | 1920×900 / 800×600 | Bandeau accueil, page Particuliers, fiche maison |
+| `signature-bureaux.jpg`, `-2` | 800×600 | Carte 05, galerie |
+| `appartement-triplex-hd.jpg` (+ `-2`, `-3`) | 1920×900 / 800×600 | Bloc Particuliers accueil, fiche triplex |
+| `signature-detente-hd.jpg` (+ `-2`, `-3`) | 1920×900 / 800×600 | Bloc Professionnels accueil, fiche espace détente |
+| `logo-artirenov.png` | 298×280 | En-tête |
 
-Le logo (`logo-artirenov`) n'est pas encore branché : le header utilise le mot-symbole « ARTIRENOV ».
+Ajouter une photo à un projet : la déposer ici, puis l'ajouter au champ `gallery` (ou `hd`) du projet dans `src/data/projects.mjs`, et relancer `node build.mjs`.
 
 ## Animations
 

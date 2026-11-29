@@ -73,7 +73,7 @@ PROJECTS.forEach((p, i) => {
       return `
 ${pageHero({ trail: this.trail, eyebrow: `Réalisation ${p.n}`, title: esc(p.title), lead: p.intro || `${esc(p.kind)} à ${esc(p.place)}, réalisé par Artirenov.` })}
 <section class="project">
-  <div class="wrap"><div class="ph ph--${p.ph} project__img" role="img" aria-label="${esc(p.alt)}"></div></div>
+  <div class="wrap">${p.hd ? `<img class="project__img" src="/assets/img/${p.hd}" alt="${esc(p.alt)}" width="1920" height="900" fetchpriority="high">` : `<div class="ph ph--${p.ph} project__img" role="img" aria-label="${esc(p.alt)}"></div>`}</div>
 </section>
 <section class="section section--tight">
   <div class="wrap grid-2 grid-2--top">
@@ -85,6 +85,12 @@ ${pageHero({ trail: this.trail, eyebrow: `Réalisation ${p.n}`, title: esc(p.tit
     </div>
   </div>
 </section>
+${p.gallery && p.gallery.length ? `<section class="section section--tight">
+  <div class="wrap">
+    <h2 class="h3 gal__title">En images</h2>
+    <ul class="gal gal--${p.gallery.length}">${p.gallery.map((f, k) => `<li><a class="gal__a" href="/assets/img/${f}" data-lightbox aria-label="Agrandir la photo ${k + 1}"><img src="/assets/img/${f}" alt="${esc(p.title)}, photo ${k + 1}" loading="lazy" width="800" height="600"></a></li>`).join('')}</ul>
+  </div>
+</section>` : ''}
 <section class="section section--dark section--tight">
   <div class="wrap pn">
     <a class="pn__a" href="${projectUrl(prev)}" rel="prev"><span class="eyebrow">Projet précédent</span><strong>${icon('arrow-left')} ${esc(prev.title)}</strong></a>

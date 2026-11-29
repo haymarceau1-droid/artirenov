@@ -47,6 +47,7 @@ button{font:inherit;letter-spacing:inherit;color:inherit;background:none;border:
 
 .ph--8{background-image:url("../assets/img/appartement-triplex-hd.jpg"),linear-gradient(135deg,#5d6b55,#2d3329)}
 .ph--9{background-image:url("../assets/img/maison-habitation-hd.jpg"),linear-gradient(135deg,#7a6b58,#3a322b)}
+.ph--10{background-image:url("../assets/img/signature-detente-hd.jpg"),linear-gradient(135deg,#c79a1e,#1e5f78)}
 
 /* ----- Boutons : pilule + pastille ronde avec icône ----- */
 .btn{--bg:transparent;--fg:var(--ink);--bd:var(--ink);--dot:var(--ink);--dot-fg:#fff;
@@ -465,9 +466,10 @@ body.is-locked{overflow:hidden}
 
 /* Fiche projet */
 .project__img{aspect-ratio:21/9;border-radius:28px;min-height:240px}
-.facts{border-top:1px solid var(--line)}
+.facts{border-top:1px solid var(--line);min-width:0}
 .facts>div{display:flex;justify-content:space-between;gap:16px;padding:16px 0;border-bottom:1px solid var(--line)}
-.facts dt{color:var(--muted)}.facts dd{text-align:right}
+.facts dt{color:var(--muted);flex:none}.facts dd{text-align:right;min-width:0;overflow-wrap:anywhere}
+.grid-2>*{min-width:0}
 .pn{display:flex;justify-content:space-between;gap:32px;flex-wrap:wrap}
 .pn__a{display:grid;gap:8px;text-decoration:none;padding:12px 0}
 .pn__a--r{text-align:right}
@@ -546,3 +548,21 @@ body.is-locked{overflow:hidden}
   .svc-card{grid-template-columns:72px 1fr auto}
   .svc-card__body strong{font-size:19px}
 }
+
+/* ----- Fiche projet : grande photo + galerie ----- */
+img.project__img{display:block;width:100%;height:auto;aspect-ratio:1920/900;object-fit:cover;border-radius:28px;background:#2a2622}
+.gal__title{margin-bottom:24px}
+.gal{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.gal--2{grid-template-columns:repeat(2,1fr)}
+.gal li{border-radius:20px;overflow:hidden;background:#2a2622}
+.gal__a{display:block;position:relative}
+.gal img{display:block;width:100%;height:auto;aspect-ratio:4/3;object-fit:cover;transition:transform .8s var(--ease)}
+.gal__a:hover img{transform:scale(1.04)}
+.gal__a:focus-visible{outline:3px solid var(--orange);outline-offset:3px}
+@media (max-width:760px){.gal,.gal--2{grid-template-columns:1fr}img.project__img{aspect-ratio:4/3;border-radius:20px}}
+.lb{position:fixed;inset:0;z-index:300;background:rgba(10,9,8,.92);display:grid;place-items:center;padding:24px}
+.lb[hidden]{display:none}
+.lb img{max-width:min(1200px,100%);max-height:86vh;border-radius:16px;object-fit:contain}
+.lb__close{position:absolute;top:20px;right:20px;width:48px;height:48px;border-radius:50%;background:#fff;color:var(--ink);border:0;display:grid;place-items:center;cursor:pointer}
+.lb__nav{position:absolute;top:50%;transform:translateY(-50%);width:48px;height:48px;border-radius:50%;background:rgba(255,255,255,.14);color:#fff;border:1px solid rgba(255,255,255,.4);display:grid;place-items:center;cursor:pointer}
+.lb__nav--p{left:20px}.lb__nav--n{right:20px}
