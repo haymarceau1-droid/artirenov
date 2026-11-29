@@ -75,7 +75,7 @@ button{font:inherit;letter-spacing:inherit;color:inherit;background:none;border:
 .nav ul{display:flex;gap:36px;font-size:16px}
 .nav a,.nav__trigger,.link-quiet{text-decoration:none;display:inline-flex;align-items:center;gap:6px;padding-block:10px}
 .nav a:hover,.nav__trigger:hover,.link-quiet:hover{text-decoration:underline;text-underline-offset:6px}
-.brand{text-decoration:none}
+.brand{text-decoration:none;display:inline-flex;align-items:center;gap:14px}.brand__logo{height:34px;width:auto;display:block}
 .brand__word{letter-spacing:.34em;font-weight:500;font-size:22px;margin-right:-.34em}
 .header__right{display:flex;align-items:center;justify-content:flex-end;gap:32px}
 .header__mobile{display:none}

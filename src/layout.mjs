@@ -30,7 +30,7 @@ function header(page) {
         <li><a href="/notre-methode/"${cur(page, '/notre-methode/')}>Méthode</a></li>
       </ul>
     </nav>
-    <a class="brand" href="/" aria-label="Artirenov — accueil"><span class="brand__word">ARTIRENOV</span></a>
+    <a class="brand" href="/" aria-label="Artirenov — accueil"><img class="brand__logo" src="/assets/img/logo-artirenov.png" alt="" width="36" height="34"><span class="brand__word">ARTIRENOV</span></a>
     <div class="header__right">
       <a class="link-quiet" href="/entreprise/"${cur(page, '/entreprise/')}>L’entreprise</a>
       <a class="link-quiet link-phone" href="${SITE.phoneHref}">${SITE.phone}</a>
