@@ -286,20 +286,14 @@
   const bar = document.createElement('div');
   bar.className = 'progress'; bar.setAttribute('aria-hidden', 'true');
   document.body.appendChild(bar);
-  let last = scrollY, ticking = false;
+  let ticking = false;
   const update = () => {
     const max = document.documentElement.scrollHeight - innerHeight;
     bar.style.setProperty('--p', max > 0 ? Math.min(scrollY / max, 1) : 0);
-    const y = scrollY;
-    if (!reduce && header && !document.querySelector('.menu-mobile:not([hidden])')) {
-      header.classList.toggle('is-hidden', y > 240 && y > last + 4 ? true : y < last - 4 || y <= 240 ? false : header.classList.contains('is-hidden'));
-    }
-    last = y; ticking = false;
+    ticking = false;
   };
   addEventListener('scroll', () => { if (!ticking) { ticking = true; requestAnimationFrame(update); } }, { passive: true });
   update();
-  // Le focus clavier dans l'en-tête le fait réapparaître
-  header && header.addEventListener('focusin', () => header.classList.remove('is-hidden'));
 
   document.querySelectorAll('[data-totop]').forEach((a) => a.addEventListener('click', (e) => {
     e.preventDefault();

@@ -390,7 +390,6 @@ body.is-locked{overflow:hidden}
 @media (prefers-reduced-motion:reduce){
   .js .reveal,.js .reveal-img,.js .hero__media,.js .hero__title .line>span,.js .hero__eyebrow,.js .hero__side>p,.js .hero__cta,.js .header__bar,.js .w>span,.js .footer__end{opacity:1!important;transform:none!important;clip-path:none!important;letter-spacing:inherit}
   .progress,.js .reveal-img::after{display:none}
-  .header.is-hidden .header__bar{transform:none!important}
   .js .rule::before,.js .steps li::after{transform:none!important}
 }
 
@@ -589,9 +588,7 @@ img.project__img{display:block;width:100%;height:auto;aspect-ratio:1920/900;obje
 /* ----- Barre de progression de lecture ----- */
 .progress{position:fixed;top:0;left:0;right:0;height:2px;z-index:200;background:var(--orange);transform:scaleX(var(--p,0));transform-origin:left;pointer-events:none}
 
-/* ----- En-tête : se cache en descendant, revient en remontant ----- */
 .header__bar{transition:transform .5s var(--ease),background .3s,border-color .3s}
-.header.is-hidden:not(:has(.mega:not([hidden]))) .header__bar{transform:translateY(-110%)}
 
 /* ----- Cartes : zoom doux dans le cadre, flèche qui apparaît ----- */
 .g__link{overflow:hidden;border-radius:24px}
