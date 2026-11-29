@@ -23,7 +23,7 @@ for (const p of pages) {
   const out = join(root, file);
   mkdirSync(dirname(out), { recursive: true });
   const trail = p.trail?.length ? [{ title: 'Accueil', url: '/' }, ...p.trail] : [];
-  writeFileSync(out, layout(p, p.render(), trail));
+  writeFileSync(out, frenchSpaces(layout(p, p.render(), trail)));
 }
 
 const urls = pages.filter((p) => p.sitemap !== false && !p.noindex);
@@ -34,3 +34,11 @@ ${urls.map((p) => `  <url><loc>${SITE.url}${p.url}</loc></url>`).join('\n')}
 `);
 writeFileSync(join(root, 'robots.txt'), `User-agent: *\nAllow: /\n\nSitemap: ${SITE.url}/sitemap.xml\n`);
 console.log(`${pages.length} pages générées`);
+
+// Espaces insécables avant ? ! : ; » et après « (uniquement dans le texte, hors balises, scripts et styles)
+function frenchSpaces(html) {
+  return html.replace(/(<(script|style)[\s\S]*?<\/\2>)|(<[^>]+>)|([^<]+)/g, (m, block, _t, tag, text) => {
+    if (block || tag) return m;
+    return text.replace(/ ([?!;:»])/g, '\u00a0$1').replace(/« /g, '«\u00a0');
+  });
+}

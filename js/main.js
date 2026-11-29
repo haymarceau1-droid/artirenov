@@ -313,3 +313,24 @@
     const c = ico.cloneNode(true); c.classList.add('ico--clone'); d.appendChild(c);
   });
 })();
+
+/* ----- Barre d'action mobile : visible après le haut de page, masquée sur le footer et le formulaire ----- */
+(() => {
+  const bar = document.querySelector('.mbar');
+  if (!bar) return;
+  const blockers = [...document.querySelectorAll('.footer, .form, .cta-band')];
+  const seen = new Set();
+  const io = new IntersectionObserver((es) => { es.forEach((e) => (e.isIntersecting ? seen.add(e.target) : seen.delete(e.target))); upd(); });
+  blockers.forEach((b) => io.observe(b));
+  const cookies = document.getElementById('cookies');
+  const upd = () => bar.classList.toggle('is-on', scrollY > innerHeight * 0.6 && !seen.size && (!cookies || cookies.hidden));
+  addEventListener('scroll', upd, { passive: true });
+  upd();
+})();
+
+/* ----- Comparateur avant / après ----- */
+document.querySelectorAll('.compare').forEach((c) => {
+  const r = c.querySelector('.compare__range');
+  const set = () => c.style.setProperty('--pos', `${r.value}%`);
+  r.addEventListener('input', set); set();
+});

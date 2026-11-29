@@ -1,5 +1,5 @@
 import { SITE } from '../site.mjs';
-import { icon, btn, pageHero, ctaBand } from '../layout.mjs';
+import { icon, btn, pageHero, ctaBand, heroImg } from '../layout.mjs';
 
 const T = [{ title: 'L’entreprise', url: '/entreprise/' }];
 const figures = `
@@ -20,6 +20,7 @@ export default [
     render() {
       return `
 ${pageHero({ trail: this.trail, eyebrow: 'Confiance & recrutement', title: 'L’artisanat au service<br>de la rénovation.', lead: `Depuis ${SITE.founded}, Artirenov rénove et aménage maisons, appartements, bureaux et commerces à Angers et dans le Grand Ouest.` })}
+${heroImg('signature-detente-hd.jpg', 'Espace détente des bureaux Signature, aménagé par Artirenov')}
 <section class="section section--tight">
   <div class="wrap grid-2 grid-2--top">
     <p class="eyebrow">Histoire</p>
@@ -61,6 +62,7 @@ ${ctaBand()}`;
     render() {
       return `
 ${pageHero({ trail: this.trail, eyebrow: 'L’entreprise', title: 'Des artisans<br>et des collaborateurs.', lead: 'Plus de 50 artisans et collaborateurs travaillent chaque jour sur vos chantiers, coordonnés par un interlocuteur unique.' })}
+${heroImg('immeuble-centre-ville-hd.jpg', 'Plateau rénové dans un immeuble du centre-ville d’Angers')}
 <section class="section section--tight">
   <div class="wrap grid-2 grid-2--top">
     <p class="eyebrow">Savoir-faire</p>
@@ -82,6 +84,7 @@ ${ctaBand()}`;
     render() {
       return `
 ${pageHero({ trail: this.trail, eyebrow: 'Recrutement', title: 'Rejoignez<br>Artirenov.', lead: 'Artisans et collaborateurs : nous sommes toujours attentifs aux profils qui partagent notre exigence du travail bien fait.' })}
+${heroImg('appartement-triplex-hd.jpg', 'Cuisine d’un appartement triplex rénové par Artirenov')}
 <section class="section section--tight" id="offres">
   <div class="wrap grid-2 grid-2--top">
     <h2 class="h2">Offres d’emploi</h2>

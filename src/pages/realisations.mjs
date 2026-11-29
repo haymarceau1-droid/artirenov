@@ -46,10 +46,15 @@ ${pageHero({ trail: this.trail, eyebrow: 'Réalisations', title: 'Avant / Après
   <div class="wrap ba-list">
     ${list.map((p) => `
     <article class="ba">
-      <div class="ba__pair">
-        ${p.avant ? `<figure><img src="/assets/img/${p.avant}" alt="${esc(p.title)} — avant les travaux" loading="lazy"><figcaption>Avant</figcaption></figure>` : `<figure class="ba__todo"><span>Avant</span><p>Photo à venir</p></figure>`}
-        ${p.apres ? `<figure><img src="/assets/img/${p.apres}" alt="${esc(p.title)} — après les travaux" loading="lazy"><figcaption>Après</figcaption></figure>` : `<figure><div class="ph ph--${p.ph}" role="img" aria-label="${esc(p.alt)}"></div><figcaption>Après</figcaption></figure>`}
-      </div>
+      ${p.avant && p.apres ? `
+      <div class="compare" style="--pos:50%">
+        <img src="/assets/img/${p.apres}" alt="${esc(p.title)} après les travaux" loading="lazy">
+        <div class="compare__before"><img src="/assets/img/${p.avant}" alt="${esc(p.title)} avant les travaux" loading="lazy"></div>
+        <span class="compare__tag compare__tag--l">Avant</span><span class="compare__tag compare__tag--r">Après</span>
+        <span class="compare__handle" aria-hidden="true">${icon('arrow-left')}${icon('arrow-right')}</span>
+        <input class="compare__range" type="range" min="0" max="100" value="50" aria-label="Comparer avant et après : faites glisser">
+      </div>` : `
+      <figure class="ba__solo"><img src="/assets/img/${p.hd || p.apres}" alt="${esc(p.alt)}, après les travaux" loading="lazy"><figcaption>Après travaux</figcaption></figure>`}
       <div class="ba__txt"><h2 class="h3"><a href="${projectUrl(p)}">${esc(p.title)}</a></h2><p class="muted">${esc(subtitle(p))}</p>${btn('Voir la fiche projet', projectUrl(p), 'arrow-right', 'outline')}</div>
     </article>`).join('')}
   </div>

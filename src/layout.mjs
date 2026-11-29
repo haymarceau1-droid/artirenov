@@ -92,7 +92,7 @@ function header(page) {
 }
 
 /* ---------------- Footer ---------------- */
-function footer() {
+function footer(page = {}) {
   const p = SERVICES.particuliers, pro = SERVICES.professionnels;
   return `
 <footer class="footer">
@@ -141,6 +141,8 @@ function footer() {
     </div>
   </div>
 </footer>
+
+${page.url === '/contact/' ? '' : `<nav class="mbar" aria-label="Actions rapides"><a class="mbar__tel" href="${SITE.phoneHref}">${icon('phone')}Appeler</a><a class="mbar__devis" href="/contact/">${icon('file-text')}Demander un devis</a></nav>`}
 
 <div class="cookies" id="cookies" role="dialog" aria-modal="false" aria-labelledby="ck-title" hidden>
   <h2 id="ck-title">Vos choix sur les cookies</h2>
@@ -193,7 +195,7 @@ ${header(page)}
 <main id="contenu">
 ${body}
 </main>
-${footer()}
+${footer(page)}
 <script src="/js/main.js" defer></script>
 </body>
 </html>
@@ -208,6 +210,8 @@ export function crumbs(trail) {
     .map((c, i) => (i === items.length - 1 ? `<li aria-current="page">${esc(c.title)}</li>` : `<li><a href="${c.url}">${esc(c.title)}</a></li>`))
     .join('')}</ol></nav>`;
 }
+
+export const heroImg = (file, alt) => `<section class="project"><div class="wrap"><img class="project__img" src="/assets/img/${file}" alt="${esc(alt)}" width="1920" height="900" fetchpriority="high"></div></section>`;
 
 export function pageHero({ trail, eyebrow, title, lead, ctas = '' }) {
   return `

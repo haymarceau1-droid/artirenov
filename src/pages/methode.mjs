@@ -1,4 +1,4 @@
-import { icon, btn, pageHero, ctaBand } from '../layout.mjs';
+import { icon, btn, pageHero, ctaBand, heroImg } from '../layout.mjs';
 
 const STEPS = [
   { n: '01', ico: 'compass', t: 'Étude & conception', d: 'Visite, relevés et plans. Nous définissons ensemble le projet, le budget et le planning.', list: ['Visite sur place et relevés', 'Plans et définition du projet', 'Budget et planning'] },
@@ -16,6 +16,7 @@ export default [{
   render() {
     return `
 ${pageHero({ trail: this.trail, eyebrow: 'Notre méthode', title: 'Un chantier maîtrisé,<br>en quatre temps.', lead: 'De la première visite à la remise des clés, Artirenov vous accompagne avec un seul interlocuteur et une méthode claire.', ctas: btn('Demander un devis', '/contact/', 'file-text', 'primary') })}
+${heroImg('maison-habitation-hd.jpg', 'Maison d’habitation rénovée par Artirenov à Angers')}
 <section class="section section--tight">
   <ol class="wrap m-steps">
     ${STEPS.map((s) => `
