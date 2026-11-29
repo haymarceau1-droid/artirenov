@@ -35,7 +35,7 @@ Photos d'origine extraites du Figma « artirenov » (page Assets & composants) �
 | `signature-bureaux.jpg`, `-2` | 800×600 | Carte 05, galerie |
 | `appartement-triplex-hd.jpg` (+ `-2`, `-3`) | 1920×900 / 800×600 | Bloc Particuliers accueil, fiche triplex |
 | `signature-detente-hd.jpg` (+ `-2`, `-3`) | 1920×900 / 800×600 | Bloc Professionnels accueil, fiche espace détente |
-| `logo-artirenov.png` | 298×280 | En-tête |
+| `logo-artirenov-mark.png` | 225×214 | En-tête |
 
 Ajouter une photo à un projet : la déposer ici, puis l'ajouter au champ `gallery` (ou `hd`) du projet dans `src/data/projects.mjs`, et relancer `node build.mjs`.
 

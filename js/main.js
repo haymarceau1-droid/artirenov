@@ -257,12 +257,12 @@
   const lb = document.createElement('div');
   lb.className = 'lb'; lb.hidden = true;
   lb.setAttribute('role', 'dialog'); lb.setAttribute('aria-modal', 'true'); lb.setAttribute('aria-label', 'Photo agrandie');
-  lb.innerHTML = `<img alt=""><button type="button" class="lb__close" aria-label="Fermer">${svg('close')}</button>` +
+  lb.innerHTML = `<img alt="" hidden><button type="button" class="lb__close" aria-label="Fermer">${svg('close')}</button>` +
     (links.length > 1 ? `<button type="button" class="lb__nav lb__nav--p" aria-label="Photo précédente">${svg('arrow-left')}</button><button type="button" class="lb__nav lb__nav--n" aria-label="Photo suivante">${svg('arrow-right')}</button>` : '');
   document.body.appendChild(lb);
   const img = lb.querySelector('img');
   let i = 0, opener = null;
-  const show = (k) => { i = (k + links.length) % links.length; img.src = links[i].href; img.alt = links[i].querySelector('img').alt; };
+  const show = (k) => { i = (k + links.length) % links.length; img.src = links[i].href; img.hidden = false; img.alt = links[i].querySelector('img').alt; };
   const close = () => { lb.hidden = true; document.body.style.overflow = ''; opener && opener.focus(); };
   links.forEach((a, k) => a.addEventListener('click', (e) => { e.preventDefault(); opener = a; show(k); lb.hidden = false; document.body.style.overflow = 'hidden'; lb.querySelector('.lb__close').focus(); }));
   lb.addEventListener('click', (e) => {
