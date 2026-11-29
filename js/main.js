@@ -174,8 +174,29 @@
     el.classList.add('reveal-img');
     el.style.setProperty('--d', `${(i % 3) * 0.12}s`);
   });
-  const word = document.querySelector('.footer__word');
-  if (word) word.classList.add('reveal-word');
+  /* Titres découpés en mots (le texte reste lisible par les lecteurs d'écran) */
+  const splitWords = (el) => {
+    let n = 0;
+    const walk = (node) => {
+      [...node.childNodes].forEach((ch) => {
+        if (ch.nodeType === 3) {
+          const frag = document.createDocumentFragment();
+          ch.textContent.split(/(\s+)/).forEach((part) => {
+            if (!part) return;
+            if (/^\s+$/.test(part)) { frag.appendChild(document.createTextNode(part)); return; }
+            const w = document.createElement('span'); w.className = 'w';
+            const inner = document.createElement('span'); inner.textContent = part; inner.style.setProperty('--i', n++);
+            w.appendChild(inner); frag.appendChild(w);
+          });
+          ch.replaceWith(frag);
+        } else if (ch.nodeType === 1 && ch.tagName !== 'BR' && !ch.classList.contains('w')) walk(ch);
+      });
+    };
+    walk(el);
+    el.classList.remove('reveal'); el.classList.add('split');
+  };
+  $$('.section .h2, .page-hero h1, .entreprise .statement, .footer__slogan, .cta-band h2').forEach(splitWords);
+  $$('.footer__end').forEach((el) => el.classList.add('reveal-end'));
 
   const io = new IntersectionObserver((entries) => {
     entries.forEach((e) => {
@@ -186,7 +207,7 @@
       io.unobserve(e.target);
     });
   }, { threshold: 0.15, rootMargin: '0px 0px -6% 0px' });
-  $$('.reveal, .rule, .steps li, .footer__word').forEach((el) => io.observe(el));
+  $$('.reveal, .split, .rule, .steps li, .footer__end').forEach((el) => io.observe(el));
   // Une image masquée par clip-path n'est jamais « visible » pour l'IntersectionObserver :
   // on observe donc son parent, puis on révèle l'image.
   $$('.reveal-img').forEach((el) => { const host = el.parentElement; host._revealImg = el; io.observe(host); });
@@ -255,5 +276,40 @@
     else if (e.key === 'ArrowLeft') show(i - 1);
     else if (e.key === 'ArrowRight') show(i + 1);
     else if (e.key === 'Tab') { const f = [...lb.querySelectorAll('button')]; const a = f.indexOf(document.activeElement); if (e.shiftKey && a <= 0) { e.preventDefault(); f[f.length - 1].focus(); } else if (!e.shiftKey && a === f.length - 1) { e.preventDefault(); f[0].focus(); } }
+  });
+})();
+
+/* ----- Progression de lecture, en-tête escamotable, haut de page ----- */
+(() => {
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const header = document.getElementById('header');
+  const bar = document.createElement('div');
+  bar.className = 'progress'; bar.setAttribute('aria-hidden', 'true');
+  document.body.appendChild(bar);
+  let last = scrollY, ticking = false;
+  const update = () => {
+    const max = document.documentElement.scrollHeight - innerHeight;
+    bar.style.setProperty('--p', max > 0 ? Math.min(scrollY / max, 1) : 0);
+    const y = scrollY;
+    if (!reduce && header && !document.querySelector('.menu-mobile:not([hidden])')) {
+      header.classList.toggle('is-hidden', y > 240 && y > last + 4 ? true : y < last - 4 || y <= 240 ? false : header.classList.contains('is-hidden'));
+    }
+    last = y; ticking = false;
+  };
+  addEventListener('scroll', () => { if (!ticking) { ticking = true; requestAnimationFrame(update); } }, { passive: true });
+  update();
+  // Le focus clavier dans l'en-tête le fait réapparaître
+  header && header.addEventListener('focusin', () => header.classList.remove('is-hidden'));
+
+  document.querySelectorAll('[data-totop]').forEach((a) => a.addEventListener('click', (e) => {
+    e.preventDefault();
+    scrollTo({ top: 0, behavior: reduce ? 'auto' : 'smooth' });
+    const first = document.querySelector('.skip, a, button'); first && first.focus({ preventScroll: true });
+  }));
+
+  // Pastille des boutons : une seconde flèche pour l'effet de glissement
+  document.querySelectorAll('.btn__dot').forEach((d) => {
+    const ico = d.querySelector('svg'); if (!ico || reduce) return;
+    const c = ico.cloneNode(true); c.classList.add('ico--clone'); d.appendChild(c);
   });
 })();

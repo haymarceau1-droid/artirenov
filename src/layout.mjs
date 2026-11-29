@@ -104,7 +104,6 @@ function footer() {
       <a class="footer__big footer__big--sm" href="mailto:${SITE.email}">${SITE.email}</a>
     </div>
     <div class="footer__about">
-      <p class="brand__word">ARTIRENOV</p>
       <p class="footer__tag">L’artisanat au service de la rénovation</p>
       <p class="muted-l">Rénovation et aménagement pour les particuliers, les commerces et les entreprises, à Angers et dans le Grand Ouest depuis ${SITE.founded}.</p>
     </div>
@@ -125,7 +124,13 @@ function footer() {
       <li><a href="${LEGAL_LINKS[4].url}">${LEGAL_LINKS[4].title}</a></li>
     </ul>
   </div>
-  <p class="footer__word" aria-hidden="true">ARTIRENOV</p>
+  <div class="wrap footer__end">
+    <a class="footer__mark" href="/" aria-label="Artirenov — accueil">
+      <img src="/assets/img/logo-artirenov.png" alt="" width="56" height="53" loading="lazy">
+      <span><strong>ARTIRENOV</strong><small>Rénovation &amp; aménagement · Angers · depuis ${SITE.founded}</small></span>
+    </a>
+    <a class="totop" href="#top-of-page" data-totop><span>Haut de page</span><span class="totop__dot">${icon('arrow-up-right')}</span></a>
+  </div>
   <div class="credit">
     <div class="wrap credit__in">
       <p class="credit__txt">Site designé et réalisé par</p>
@@ -182,7 +187,7 @@ export function layout(page, body, breadcrumb = []) {
   <link rel="stylesheet" href="/css/style.css">
   ${ld.map((o) => `<script type="application/ld+json">${JSON.stringify(o)}</script>`).join('\n  ')}
 </head>
-<body${page.bodyClass ? ` class="${page.bodyClass}"` : ''}>
+<body id="top-of-page"${page.bodyClass ? ` class="${page.bodyClass}"` : ''}>
 <a class="skip" href="#contenu">Aller au contenu</a>
 ${header(page)}
 <main id="contenu">
