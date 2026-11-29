@@ -129,3 +129,86 @@
   $$('[data-open-cookies]').forEach((b) =>
     b.addEventListener('click', () => { cookies.hidden = false; $('button', cookies).focus(); }));
 })();
+
+/* =====================================================
+   ANIMATIONS
+   ===================================================== */
+(() => {
+  const $$ = (s, r = document) => [...r.querySelectorAll(s)];
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (reduce) return;
+
+  /* Éléments à révéler au scroll (sélecteurs → classe + décalage) */
+  const targets = [
+    ['.entreprise .eyebrow, .entreprise .statement, .entreprise .btn', 0.08],
+    ['.figures > div', 0.1],
+    ['.section .h2, .section > .wrap > .eyebrow, .grid-2 > .eyebrow', 0.06],
+    ['.duo__card', 0.15],
+    ['.gal-bar', 0],
+    ['.method__intro > *', 0.1],
+    ['.steps li', 0.12],
+    ['.avis__inner > *', 0.14],
+    ['.contact__intro > *', 0.08],
+    ['.form .field, .form .radios, .form__foot', 0.04],
+    ['.footer__top > *, .footer__legal', 0.1],
+  ];
+  targets.forEach(([sel, step]) =>
+    $$(sel).forEach((el, i) => {
+      el.classList.add('reveal');
+      el.style.setProperty('--d', `${Math.min(i * step, 0.6)}s`);
+    }));
+  $$('.figures').forEach((el) => el.classList.add('rule'));
+  $$('.steps').forEach((el) => el.classList.add('rule'));
+  $$('.duo__img, .g .ph').forEach((el, i) => {
+    el.classList.add('reveal-img');
+    el.style.setProperty('--d', `${(i % 3) * 0.12}s`);
+  });
+  const word = document.querySelector('.footer__word');
+  if (word) word.classList.add('reveal-word');
+
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach((e) => {
+      if (!e.isIntersecting) return;
+      e.target.classList.add('is-in');
+      if (e.target.classList.contains('figures')) countUp(e.target);
+      io.unobserve(e.target);
+    });
+  }, { threshold: 0.15, rootMargin: '0px 0px -6% 0px' });
+  $$('.reveal, .reveal-img, .rule, .steps li, .footer__word').forEach((el) => io.observe(el));
+
+  /* Compteurs : +50 et 4 (2007 et 1 restent fixes) */
+  function countUp(list) {
+    $$('dt', list).forEach((dt) => {
+      const m = dt.textContent.trim().match(/^(\+?)(\d+)$/);
+      if (!m || Number(m[2]) > 100 || Number(m[2]) < 4) return;
+      const end = Number(m[2]);
+      const t0 = performance.now();
+      const tick = (t) => {
+        const k = Math.min((t - t0) / 1400, 1);
+        dt.textContent = `${m[1]}${Math.round(end * (1 - Math.pow(1 - k, 3)))}`;
+        if (k < 1) requestAnimationFrame(tick);
+      };
+      dt.textContent = `${m[1]}0`;
+      requestAnimationFrame(tick);
+    });
+  }
+
+  /* Parallaxe douce : hero et bandeau plein écran */
+  const hero = document.querySelector('.hero__media');
+  const band = document.querySelector('.band .ph');
+  let raf = 0;
+  const par = () => {
+    raf = 0;
+    const y = window.scrollY;
+    if (hero && y < innerHeight * 1.2) {
+      hero.classList.add('is-par');
+      hero.style.setProperty('--py', `${y * 0.18}px`);
+    }
+    if (band) {
+      const r = band.parentElement.getBoundingClientRect();
+      if (r.bottom > 0 && r.top < innerHeight) band.style.setProperty('--py', `${(r.top + r.height / 2 - innerHeight / 2) * -0.12}px`);
+    }
+  };
+  addEventListener('scroll', () => { if (!raf) raf = requestAnimationFrame(par); }, { passive: true });
+  setTimeout(par, 2600); // après l'entrée du hero
+})();

@@ -45,6 +45,9 @@ button{font:inherit;letter-spacing:inherit;color:inherit;background:none;border:
 .ph--6{background-image:url("../assets/img/appartement-triplex.jpg"),linear-gradient(135deg,#5d6b55,#2d3329)}
 .ph--7{background-image:url("../assets/img/signature-detente.jpg"),linear-gradient(135deg,#c79a1e,#1e5f78)}
 
+.ph--8{background-image:url("../assets/img/appartement-triplex-hd.jpg"),linear-gradient(135deg,#5d6b55,#2d3329)}
+.ph--9{background-image:url("../assets/img/maison-habitation-hd.jpg"),linear-gradient(135deg,#7a6b58,#3a322b)}
+
 /* ----- Boutons : pilule + pastille ronde avec icône ----- */
 .btn{--bg:transparent;--fg:var(--ink);--bd:var(--ink);--dot:var(--ink);--dot-fg:#fff;
   display:inline-flex;align-items:center;gap:16px;min-height:52px;padding:6px 6px 6px 28px;border-radius:var(--r);
@@ -298,4 +301,89 @@ body.is-locked{overflow:hidden}
   .footer__legal{flex-direction:column}
   .cookies{left:12px;right:12px;bottom:12px}.cookies__actions .btn{flex:1;justify-content:space-between}
   .band figcaption{flex-direction:column;gap:2px;padding-bottom:0}
+}
+
+/* =====================================================
+   ANIMATIONS (désactivées si « réduire les animations »)
+   ===================================================== */
+:root{--dur:.9s}
+.hero__title .line{display:block;overflow:hidden;padding-bottom:.08em;margin-bottom:-.08em}
+.hero__title .line>span{display:block}
+
+/* Hero : entrée en scène */
+.js .hero__media{transform:scale(1.12);animation:kenburns 2.4s var(--ease) .1s forwards}
+.js .hero__title .line>span{transform:translateY(105%);animation:rise 1.1s var(--ease) forwards}
+.js .hero__title .line:nth-child(2)>span{animation-delay:.12s}
+.js .hero__eyebrow,.js .hero__side>p,.js .hero__cta{opacity:0;transform:translateY(18px);animation:fadeup .9s var(--ease) forwards}
+.js .hero__eyebrow{animation-delay:.05s}
+.js .hero__side>p{animation-delay:.55s}
+.js .hero__cta{animation-delay:.7s}
+.js .header__bar{opacity:0;transform:translateY(-12px);animation:fadeup .9s var(--ease) .3s forwards}
+@keyframes kenburns{to{transform:scale(1)}}
+@keyframes rise{to{transform:none}}
+@keyframes fadeup{to{opacity:1;transform:none}}
+
+/* Révélations au scroll */
+.js .reveal{opacity:0;transform:translateY(28px);transition:opacity var(--dur) var(--ease),transform var(--dur) var(--ease);transition-delay:var(--d,0s)}
+.js .reveal.is-in{opacity:1;transform:none}
+.js .reveal-img{clip-path:inset(0 0 100% 0);transition:clip-path 1.2s var(--ease);transition-delay:var(--d,0s)}
+.js .reveal-img.is-in{clip-path:inset(0 0 0 0)}
+.js .rule{position:relative;border-top-color:transparent}
+.js .rule::before{content:"";position:absolute;left:0;right:0;top:-1px;height:1px;background:var(--line);transform:scaleX(0);transform-origin:left;transition:transform 1.2s var(--ease)}
+.js .rule.is-in::before{transform:scaleX(1)}
+.js .steps li{border-bottom-color:transparent;position:relative}
+.js .steps li::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:1px;background:var(--line);transform:scaleX(0);transform-origin:left;transition:transform 1.1s var(--ease) .15s}
+.js .steps li.is-in::after{transform:scaleX(1)}
+.js .footer__word{opacity:0;letter-spacing:.2em;transition:opacity 1.4s var(--ease),letter-spacing 1.8s var(--ease)}
+.js .footer__word.is-in{opacity:1;letter-spacing:.06em}
+
+/* Parallaxe (valeur pilotée par JS) */
+.band .ph,.hero__media{will-change:transform}
+.band .ph{inset:-8% 0;transform:translate3d(0,var(--py,0px),0)}
+.band{overflow:hidden}
+.js .hero__media.is-par{animation:none;transform:translate3d(0,var(--py,0px),0) scale(1)}
+
+/* Galerie : filtre en fondu + zoom de survol */
+.g{transition:opacity .45s var(--ease),transform .45s var(--ease)}
+.g:not([hidden]){animation:fadeup .6s var(--ease) both}
+.g .ph{overflow:hidden}
+.g:hover .ph,.g:focus-within .ph{transform:scale(1.02)}
+.mega__card .ph{transition:transform .6s var(--ease)}
+.mega__card:hover .ph{transform:scale(1.03)}
+
+/* Boutons : la flèche glisse, la pastille tourne */
+.btn{position:relative;overflow:hidden;isolation:isolate}
+.btn:active{transform:scale(.985)}
+.btn__dot .ico{transition:transform .45s var(--ease)}
+.btn:hover .btn__dot .ico{transform:translateX(2px)}
+
+/* Méga menu : volet + cascade */
+.mega:not([hidden]){animation:mega-in .5s var(--ease)}
+.mega:not([hidden]) .mega__big li,.mega:not([hidden]) .mega__sub li,.mega:not([hidden]) .mega__card{opacity:0;transform:translateY(14px);animation:fadeup .6s var(--ease) forwards}
+.mega:not([hidden]) li:nth-child(1){animation-delay:.08s}.mega:not([hidden]) li:nth-child(2){animation-delay:.14s}
+.mega:not([hidden]) li:nth-child(3){animation-delay:.2s}.mega:not([hidden]) li:nth-child(4){animation-delay:.26s}
+.mega:not([hidden]) .mega__card:nth-child(1){animation-delay:.2s}.mega:not([hidden]) .mega__card:nth-child(2){animation-delay:.3s}
+@keyframes mega-in{from{opacity:0;transform:translateY(-14px);clip-path:inset(0 0 100% 0)}to{opacity:1;transform:none;clip-path:inset(0 0 0 0)}}
+.nav__trigger .ico{transition:transform .35s var(--ease)}
+.nav__trigger[aria-expanded="true"] .ico{transform:rotate(180deg)}
+
+/* Menu mobile */
+.menu-mobile:not([hidden]){animation:menu-in .45s var(--ease)}
+.menu-mobile:not([hidden]) .acc>li{opacity:0;transform:translateY(16px);animation:fadeup .55s var(--ease) forwards}
+.menu-mobile:not([hidden]) .acc>li:nth-child(1){animation-delay:.08s}.menu-mobile:not([hidden]) .acc>li:nth-child(2){animation-delay:.13s}
+.menu-mobile:not([hidden]) .acc>li:nth-child(3){animation-delay:.18s}.menu-mobile:not([hidden]) .acc>li:nth-child(4){animation-delay:.23s}
+.menu-mobile:not([hidden]) .acc>li:nth-child(5){animation-delay:.28s}
+@keyframes menu-in{from{opacity:0;transform:translateY(-12px)}to{opacity:1;transform:none}}
+.acc__panel:not([hidden]){animation:fadeup .4s var(--ease) both}
+
+/* Cookies + statut formulaire */
+.cookies:not([hidden]){animation:cookie-in .7s var(--ease) 1s both}
+@keyframes cookie-in{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:none}}
+.form__status:not([hidden]){animation:fadeup .4s var(--ease) both}
+.field input,.field select,.field textarea{transition:border-color .25s,box-shadow .25s}
+
+@media (prefers-reduced-motion:reduce){
+  .js .reveal,.js .reveal-img,.js .hero__media,.js .hero__title .line>span,.js .hero__eyebrow,.js .hero__side>p,.js .hero__cta,.js .header__bar,.js .footer__word{opacity:1!important;transform:none!important;clip-path:none!important;letter-spacing:inherit}
+  .js .footer__word{letter-spacing:.06em!important}
+  .js .rule::before,.js .steps li::after{transform:none!important}
 }

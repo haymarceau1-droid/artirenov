@@ -13,21 +13,28 @@ Les icônes sont chargées depuis `assets/icons.svg` : le site doit être servi 
 
 ## Photos à ajouter dans `assets/img/`
 
-Les photos ne sont pas dans le dépôt (non récupérables automatiquement). Sans elles, des dégradés de repli s'affichent.
-Déposer les fichiers suivants (JPEG, idéalement ≥ 1600 px de large, < 300 Ko après compression) :
+Les photos ne sont pas dans le dépôt : elles ne sont pas récupérables depuis l'environnement de développement (Figma et artirenov.com y sont inaccessibles). Sans elles, des dégradés de repli s'affichent. Les noms ci-dessous sont déjà branchés dans `css/style.css` ; il suffit de déposer les fichiers (JPEG, ≤ 300 Ko après compression, ≥ 1920 px de large pour les `-hd`).
 
-| Fichier | Utilisation |
-|---|---|
-| `joe-carpa-hd.jpg` | Hero |
-| `joe-carpa.jpg` | Galerie 01, méga menu |
-| `la-chapelle.jpg` | Galerie 02 |
-| `immeuble-centre-ville.jpg` | Galerie 03 |
-| `maison-habitation.jpg` | Bandeau plein écran, galerie 04 |
-| `signature-bureaux.jpg` | Galerie 05 |
-| `appartement-triplex.jpg` | Galerie 06, carte Particuliers |
-| `signature-detente.jpg` | Galerie 07, carte Professionnels, méga menu |
+Source : page « Assets & composants » du fichier Figma, calques à exporter en JPEG.
 
-Le logo (`assets/img/logo-artirenov.png`) n'est pas encore branché : le header utilise le mot-symbole « ARTIRENOV ».
+| Fichier | Calque Figma | Utilisation |
+|---|---|---|
+| `joe-carpa-hd.jpg` | `hd-joecarpa-1` | Hero |
+| `joe-carpa.jpg` | `hd-joecarpa-2` | Galerie 01, méga menu |
+| `la-chapelle.jpg` | `g-k9-03` | Galerie 02 |
+| `immeuble-centre-ville.jpg` | `real-jeroboam` | Galerie 03 |
+| `maison-habitation.jpg` | `g-louboutin-03` | Galerie 04 |
+| `maison-habitation-hd.jpg` | `hd-louboutin-bandeau` | Bandeau plein écran |
+| `signature-bureaux.jpg` | `real-signature` | Galerie 05 |
+| `appartement-triplex.jpg` | `g-triplex-01` | Galerie 06 |
+| `appartement-triplex-hd.jpg` | `hd-triplex-bandeau` | Carte « Particuliers » |
+| `signature-detente.jpg` | `hd-signature-bandeau` | Galerie 07, carte « Professionnels », méga menu |
+
+Le logo (`logo-artirenov`) n'est pas encore branché : le header utilise le mot-symbole « ARTIRENOV ».
+
+## Animations
+
+Entrée du hero (zoom lent, titre révélé ligne à ligne), apparitions au scroll, révélation des photos, compteurs, parallaxe douce, méga menu en cascade, filtres de galerie. Tout est désactivé si l'utilisateur demande de réduire les animations (`prefers-reduced-motion`), et le contenu reste visible sans JavaScript.
 
 ## Conformité
 
