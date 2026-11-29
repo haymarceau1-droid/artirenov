@@ -3,13 +3,22 @@
 Refonte du site d'Artirenov (rénovation et aménagement, Angers · Trélazé, depuis 2007).
 Page d'accueil intégrée d'après la maquette Figma « artirenov » (proposition V3), en HTML / CSS / JS sans dépendance.
 
-## Lancer en local
+## Structure
+
+Site statique généré sans dépendance (Node ≥ 18) :
 
 ```bash
-python3 -m http.server 8080   # puis http://localhost:8080
+node build.mjs                 # régénère toutes les pages HTML, sitemap.xml et robots.txt
+python3 -m http.server 8080    # puis http://localhost:8080
 ```
 
-Les icônes sont chargées depuis `assets/icons.svg` : le site doit être servi en HTTP (pas en `file://`).
+- `src/site.mjs` : identité, coordonnées, arborescence des services.
+- `src/data/projects.mjs`, `src/data/services.mjs` : contenu des réalisations et des pages de services.
+- `src/layout.mjs` : header, méga menu, menu mobile, footer, cookies, formulaire.
+- `src/pages/*.mjs` : une fonction de rendu par page. Les fichiers `.html` à la racine et dans les dossiers sont **générés** : modifier les sources puis relancer `node build.mjs`.
+- Les URLs sont absolues depuis la racine (`/contact/`) : le site doit être servi à la racine d'un domaine, en HTTP (pas en `file://`).
+
+Pages (31) : accueil, Particuliers (+3), Professionnels (+4), Notre méthode, Réalisations (+ Avant/Après + 7 fiches projet), L'entreprise (+ Équipe, Recrutement), Contact & devis, Zones d'intervention, Mentions légales, Politique de confidentialité, Gestion des cookies, Déclaration d'accessibilité, Plan du site, 404.
 
 ## Photos à ajouter dans `assets/img/`
 
@@ -44,9 +53,10 @@ Entrée du hero (zoom lent, titre révélé ligne à ligne), apparitions au scro
 
 ## À valider / à brancher
 
+Voir aussi [`CONTENU-A-VALIDER.md`](CONTENU-A-VALIDER.md).
+
 - Envoi du formulaire (`js/main.js`, `TODO`) : endpoint serveur ou service hébergé dans l'UE.
 - Chiffres et libellés à confirmer par le client : « +50 artisans et collaborateurs », e-mail `contact@artirenov.com`, horaires.
-- Pages secondaires (Réalisations, fiches projet, mentions légales…) : liens `#` pour l'instant.
 
 ## Crédits
 

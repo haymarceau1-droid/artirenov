@@ -5,7 +5,9 @@
   /* ---- Header : clair quand on dépasse le hero ---- */
   const header = $('#header');
   const hero = $('#top');
+  const solid = header.hasAttribute('data-solid');
   const onScroll = () => {
+    if (solid) return;
     const limit = hero ? hero.offsetHeight - 120 : 80;
     header.classList.toggle('is-light', window.scrollY > limit && window.innerWidth > 900);
   };
@@ -16,6 +18,8 @@
   /* ---- Méga menu ---- */
   const trigger = $('#mega-trigger');
   const mega = $('#mega');
+  const menu = $('#menu-mobile');
+  const burger = $('.burger');
   const setMega = (open) => {
     mega.hidden = !open;
     trigger.setAttribute('aria-expanded', String(open));
@@ -33,8 +37,6 @@
   $$('a', mega).forEach((a) => a.addEventListener('click', () => setMega(false)));
 
   /* ---- Menu mobile ---- */
-  const burger = $('.burger');
-  const menu = $('#menu-mobile');
   const closeMenu = () => {
     menu.hidden = true;
     burger.setAttribute('aria-expanded', 'false');
@@ -55,7 +57,7 @@
       const open = btn.getAttribute('aria-expanded') !== 'true';
       btn.setAttribute('aria-expanded', String(open));
       panel.hidden = !open;
-      $('use', btn).setAttribute('href', `assets/icons.svg#i-${open ? 'minus' : 'plus'}`);
+      $('use', btn).setAttribute('href', `/assets/icons.svg#i-${open ? 'minus' : 'plus'}`);
     });
   });
 
@@ -80,10 +82,15 @@
   buttons.forEach((b) => b.addEventListener('click', () => applyFilter(b.dataset.filter)));
   $$('[data-filter-link]').forEach((a) =>
     a.addEventListener('click', () => applyFilter(a.dataset.filterLink)));
+  if (buttons.length) {
+    const wanted = new URLSearchParams(location.search).get('filtre');
+    if (wanted && buttons.some((b) => b.dataset.filter === wanted)) applyFilter(wanted);
+  }
 
   /* ---- Formulaire : validation accessible (RGAA) ---- */
   const form = $('#form');
   const status = $('#form-status');
+  if (form) {
   const rules = {
     nom: (v) => v.trim().length > 1,
     tel: (v) => /^(?:\+33|0033|0)\s?[1-9](?:[\s.-]?\d{2}){4}$/.test(v.trim()),
@@ -114,20 +121,21 @@
     status.textContent = "Merci, votre demande est prête à être envoyée. L'envoi sera relié au serveur lors de la mise en ligne.";
     form.reset();
   });
+  }
 
   /* ---- Cookies : refus aussi visible que l'acceptation, choix mémorisé ---- */
   const cookies = $('#cookies');
   const KEY = 'artirenov-cookies';
-  let saved = null;
-  try { saved = localStorage.getItem(KEY); } catch (_) {}
-  cookies.hidden = !!saved;
-  $$('[data-cookie]', cookies).forEach((b) =>
-    b.addEventListener('click', () => {
-      try { localStorage.setItem(KEY, b.dataset.cookie); } catch (_) {}
-      cookies.hidden = true;
-    }));
+  const read = () => { try { return localStorage.getItem(KEY); } catch (_) { return null; } };
+  const label = { accept: 'tout accepté', refuse: 'tout refusé' };
+  const showState = () => { const el = $('#cookie-state'); if (el) el.textContent = label[read()] || 'aucun'; };
+  const save = (v) => { try { localStorage.setItem(KEY, v); } catch (_) {} cookies.hidden = true; showState(); };
+  cookies.hidden = !!read() || location.pathname.startsWith('/gestion-des-cookies');
+  $$('[data-cookie]', cookies).forEach((b) => b.addEventListener('click', () => save(b.dataset.cookie)));
+  $$('[data-cookie-set]').forEach((b) => b.addEventListener('click', () => save(b.dataset.cookieSet)));
   $$('[data-open-cookies]').forEach((b) =>
     b.addEventListener('click', () => { cookies.hidden = false; $('button', cookies).focus(); }));
+  showState();
 })();
 
 /* =====================================================
@@ -151,6 +159,9 @@
     ['.contact__intro > *', 0.08],
     ['.form .field, .form .radios, .form__foot', 0.04],
     ['.footer__top > *, .footer__legal', 0.1],
+    ['.page-hero .wrap > *', 0.07],
+    ['.pillar, .svc-cards li, .does li, .faq details, .facts > div, .pn__a, .ba', 0.07],
+    ['.m-step, .cta-band__inner > *, .doc > *', 0.06],
   ];
   targets.forEach(([sel, step]) =>
     $$(sel).forEach((el, i) => {
@@ -159,7 +170,7 @@
     }));
   $$('.figures').forEach((el) => el.classList.add('rule'));
   $$('.steps').forEach((el) => el.classList.add('rule'));
-  $$('.duo__img, .g .ph').forEach((el, i) => {
+  $$('.duo__img, .g .ph, .project__img').forEach((el, i) => {
     el.classList.add('reveal-img');
     el.style.setProperty('--d', `${(i % 3) * 0.12}s`);
   });
