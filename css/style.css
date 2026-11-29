@@ -687,19 +687,20 @@ img.project__img{display:block;width:100%;height:auto;aspect-ratio:1920/900;obje
 @media (prefers-reduced-motion:reduce){.map__halo{animation:none}}
 @media (max-width:760px){.map__zlbl{font-size:26px;stroke-width:6}.map__lbl{font-size:15px}}
 
-/* ----- Bandeau cookies : une brique (proportions 2:1 environ, orange plein, sans relief) ----- */
-.cookies{position:fixed;left:var(--pad);bottom:20px;z-index:150;width:min(720px,calc(100% - var(--pad)*2));background:var(--orange);color:#fff;border-radius:14px;padding:28px 32px;display:grid;grid-template-columns:1fr auto;align-items:center;gap:20px 32px}
+/* ----- Bandeau cookies : fenêtre classique + mur de briques en construction au-dessus ----- */
+.cookies{position:fixed;left:var(--pad);bottom:20px;z-index:150;width:min(560px,calc(100% - var(--pad)*2));background:#fff;color:var(--ink);border-radius:24px;padding:28px;box-shadow:0 24px 60px -16px rgba(0,0,0,.4);display:grid;gap:12px}
 .cookies[hidden]{display:none}
-.cookies h2{font-size:22px;font-weight:500;letter-spacing:-.01em;margin-bottom:6px}
-.cookies p{color:rgba(255,255,255,.9);font-size:15px;line-height:1.55;margin:0}
-.cookies p a{color:#fff}
-.cookies__actions{display:flex;flex-direction:column;gap:10px}
-.btn--light{--bg:#fff;--fg:var(--ink);--bd:#fff;--dot:var(--ink);--dot-fg:#fff}
-.btn--light:hover{--bg:var(--ink);--fg:#fff;--bd:var(--ink);--dot:#fff;--dot-fg:var(--ink)}
-.cookies .btn--outline-light:hover{--bg:#fff;--fg:var(--orange)}
-.cookies :focus-visible{outline-color:#fff}
-.cookies:not([hidden]){animation:cookie-in .8s var(--ease) 1s both}
+.cookies h2{font-size:22px;font-weight:600}
+.cookies p{color:var(--muted);font-size:15px;margin:0}
+.cookies__actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:8px}
+.cookies__wall{position:absolute;left:0;bottom:calc(100% + 4px);width:100%;max-width:720px;height:62px;display:block;overflow:hidden;pointer-events:none}
+.cookies__wall rect{fill:var(--orange)}
+.cookies__wall .b2{fill:var(--orange-light)}
+.cookies__wall .b3{fill:var(--orange-dark)}
+.cookies:not([hidden]){animation:cookie-in .7s var(--ease) 1s both}
+.cookies:not([hidden]) .cookies__wall rect{animation:brick-in .55s var(--ease) both;animation-delay:calc(1.4s + var(--i,0) * 45ms)}
+@keyframes brick-in{from{opacity:0;transform:translateY(-14px)}to{opacity:1;transform:none}}
 .cookies.is-out{animation:cookie-out .38s var(--ease) both!important}
 @keyframes cookie-out{to{opacity:0;transform:translateY(32px)}}
-@media (max-width:760px){.cookies{left:12px;width:auto;right:12px;bottom:12px;grid-template-columns:1fr;padding:22px 20px;border-radius:12px;max-height:calc(100dvh - 24px);overflow-y:auto}.cookies h2{font-size:20px}.cookies__actions .btn{width:100%;justify-content:space-between}}
-@media (prefers-reduced-motion:reduce){.cookies:not([hidden]),.cookies.is-out{animation:none!important}}
+@media (max-width:760px){.cookies{left:12px;right:12px;width:auto;bottom:12px;padding:22px 20px}.cookies h2{font-size:20px}.cookies__actions{flex-direction:column}.cookies__actions .btn{width:100%;flex:none;justify-content:space-between}}
+@media (prefers-reduced-motion:reduce){.cookies:not([hidden]),.cookies:not([hidden]) .cookies__wall rect,.cookies.is-out{animation:none!important}}
