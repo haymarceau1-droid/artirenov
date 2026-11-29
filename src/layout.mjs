@@ -22,7 +22,6 @@ function header(page) {
 <header class="header${solid ? ' is-light' : ''}" id="header"${solid ? ' data-solid' : ''}>
   <div class="header__blur" aria-hidden="true"></div>
   <div class="header__bar">
-    <a class="brand" href="/" aria-label="Artirenov — accueil"><img class="brand__logo" src="/assets/img/logo-artirenov-mark.png" alt="Artirenov" width="47" height="45"></a>
     <nav class="nav nav--left" aria-label="Navigation principale">
       <ul>
         <li><a href="${p.url}"${cur(page, p.url)}>Particuliers</a></li>
@@ -31,6 +30,7 @@ function header(page) {
         <li><a href="/notre-methode/"${cur(page, '/notre-methode/')}>Méthode</a></li>
       </ul>
     </nav>
+    <a class="brand" href="/" aria-label="Artirenov — accueil"><img class="brand__logo" src="/assets/img/logo-artirenov-mark.png" alt="Artirenov" width="47" height="45"></a>
     <div class="header__right">
       <a class="link-quiet" href="/entreprise/"${cur(page, '/entreprise/')}>L’entreprise</a>
       <a class="link-quiet link-phone" href="${SITE.phoneHref}">${SITE.phone}</a>

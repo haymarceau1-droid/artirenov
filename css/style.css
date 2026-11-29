@@ -72,11 +72,11 @@ button{font:inherit;letter-spacing:inherit;color:inherit;background:none;border:
 .header__blur{position:absolute;inset:0 0 auto 0;height:150px;pointer-events:none;
   backdrop-filter:blur(22px);-webkit-backdrop-filter:blur(22px);
   -webkit-mask-image:linear-gradient(#000 0,#000 35%,transparent 100%);mask-image:linear-gradient(#000 0,#000 35%,transparent 100%)}
-.header__bar{position:relative;display:grid;grid-template-columns:auto 1fr auto;column-gap:56px;align-items:center;max-width:var(--max);margin-inline:auto;padding:28px var(--pad);border-bottom:1px solid rgba(255,255,255,.14)}
+.header__bar{position:relative;display:grid;grid-template-columns:1fr auto 1fr;column-gap:40px;align-items:center;max-width:var(--max);margin-inline:auto;padding:28px var(--pad);border-bottom:1px solid rgba(255,255,255,.14)}
 .nav ul{display:flex;gap:36px;font-size:16px}
 .nav a,.nav__trigger,.link-quiet{text-decoration:none;display:inline-flex;align-items:center;gap:6px;padding-block:10px}
 .nav a:hover,.nav__trigger:hover,.link-quiet:hover{text-decoration:underline;text-underline-offset:6px}
-.brand{text-decoration:none;display:inline-flex;align-items:center;gap:14px}.brand__logo{height:46px;width:auto;display:block;transition:transform .6s var(--ease)}.brand:hover .brand__logo{transform:rotate(-6deg) scale(1.04)}
+.brand{justify-self:center;text-decoration:none;display:inline-flex;align-items:center;gap:14px}.brand__logo{height:46px;width:auto;display:block;transition:transform .6s var(--ease)}.brand:hover .brand__logo{transform:rotate(-6deg) scale(1.04)}
 .brand__word{letter-spacing:.34em;font-weight:500;font-size:22px;margin-right:-.34em}
 .header__right{display:flex;align-items:center;justify-content:flex-end;gap:32px}
 .header__mobile{display:none}
@@ -283,7 +283,7 @@ body.is-locked{overflow:hidden}
   .header__blur{display:none}
   .header__bar{grid-template-columns:1fr auto;padding:12px var(--pad);border-bottom:1px solid var(--line-d)}
   .nav,.header__right,.mega{display:none!important}
-  .brand{justify-self:start}.brand__logo{height:38px}
+  .brand{order:-1;justify-self:start}.brand__logo{height:38px}
   .header__mobile{display:flex;gap:10px}
   .header.is-light{color:#fff}.header.is-light .header__bar{background:var(--ink);border-bottom-color:var(--line-d)}
   .header.is-light .brand__word{color:#fff}.header.is-light .round-btn{border-color:rgba(255,255,255,.7);color:#fff}.header.is-light .burger span{background:#fff}
