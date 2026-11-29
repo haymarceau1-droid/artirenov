@@ -118,7 +118,7 @@ button{font:inherit;letter-spacing:inherit;color:inherit;background:none;border:
 /* ----- Hero ----- */
 .hero{position:relative;min-height:100svh;display:flex;align-items:flex-end;color:#fff;overflow:hidden;background:#141210}
 .hero__media{position:absolute;inset:0}
-.hero__veil{position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.55) 0,rgba(0,0,0,.2) 28%,rgba(0,0,0,.45) 62%,rgba(0,0,0,.82) 100%)}
+.hero__veil{position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.72) 0,rgba(0,0,0,.6) 30%,rgba(0,0,0,.62) 62%,rgba(0,0,0,.88) 100%)}
 .hero__content{position:relative;padding-bottom:64px;padding-top:160px}
 .hero__eyebrow{font-size:16px;margin-bottom:20px}
 .hero__grid{display:grid;grid-template-columns:1fr minmax(0,460px);gap:48px;align-items:end}
