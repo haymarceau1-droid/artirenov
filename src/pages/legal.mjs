@@ -1,3 +1,4 @@
+import { readFileSync } from 'node:fs';
 import { SITE, SERVICES, ZONES, LEGAL_LINKS } from '../site.mjs';
 import { PROJECTS, projectUrl } from '../data/projects.mjs';
 import { icon, btn, esc, pageHero, ctaBand } from '../layout.mjs';
@@ -15,12 +16,29 @@ export default [
     hero: 'page',
     trail: [{ title: 'Zones d’intervention', url: '/zones-d-intervention/' }],
     render() {
+      const carte = readFileSync(new URL('../partials/carte-pays-de-la-loire.svg', import.meta.url), 'utf8');
+      const zoom = readFileSync(new URL('../partials/carte-angers.svg', import.meta.url), 'utf8');
+      const detail = { 'Angers': 'Préfecture du Maine-et-Loire', 'Trélazé': 'Siège d’Artirenov', 'Avrillé': 'Agglomération d’Angers', 'Les Ponts-de-Cé': 'Agglomération d’Angers' };
       return `
-${hero(this, 'Pied de page', 'Zones d’intervention.', 'Artirenov, dont le siège est à Trélazé, rénove et aménage à Angers et dans le Grand Ouest depuis ' + SITE.founded + '.')}
+${hero(this, 'Zone d’intervention', 'Au cœur des<br>Pays de la Loire.', 'Artirenov, dont le siège est à Trélazé, rénove et aménage à Angers et dans le Grand Ouest depuis ' + SITE.founded + '.')}
+<section class="section section--tight">
+  <div class="wrap">
+    <div class="maps">
+      <figure class="map reveal">
+        ${carte}
+        <figcaption><span><strong>Région Pays de la Loire</strong> · 5 départements</span><ul class="legend"><li><i class="legend--on"></i>Maine-et-Loire, siège à Trélazé</li></ul></figcaption>
+      </figure>
+      <figure class="map reveal" style="--d:.12s">
+        ${zoom}
+        <figcaption><span><strong>Autour d’Angers</strong> · communes d’intervention</span><ul class="legend"><li><i class="legend--on"></i>Communes citées</li><li><i></i>Communes voisines</li></ul></figcaption>
+      </figure>
+    </div>
+    <ul class="zones">${ZONES.map((z) => `<li class="reveal"><strong>${z}</strong><span>${detail[z] || ''}</span></li>`).join('')}<li class="reveal"><strong>Le Grand Ouest</strong><span>Sur demande, selon votre projet</span></li></ul>
+  </div>
+</section>
 ${doc(`
-  <h2 class="h3">Où intervenons-nous ?</h2>
-  <ul class="tags tags--lg">${ZONES.map((z) => `<li>${z}</li>`).join('')}<li>… et le Grand Ouest</li></ul>
-  <p>Vous ne trouvez pas votre commune ? Contactez-nous : nous étudions chaque demande.</p>
+  <h2 class="h3">Votre commune n’est pas citée ?</h2>
+  <p>Contactez-nous : nous étudions chaque demande, quelle que soit la commune.</p>
   <p class="todo-note">${TODO('liste définitive des communes à valider avec Artirenov')}</p>
   <div class="page-hero__cta">${btn('Demander un devis', '/contact/', 'file-text', 'primary')}</div>`)}`;
     },
@@ -45,7 +63,7 @@ ${doc(`
   <h2 class="h3">Propriété intellectuelle</h2>
   <p>Les textes, photographies, logos et éléments graphiques de ce site sont la propriété d’Artirenov ou de leurs auteurs. Toute reproduction ou réutilisation sans autorisation préalable est interdite.</p>
   <h2 class="h3">Crédits</h2>
-  <p>Police de caractères : DM Sans, licence SIL Open Font 1.1. Icônes : Solar, par 480 Design, licence <a href="https://creativecommons.org/licenses/by/4.0/" rel="noopener">CC BY 4.0</a>.</p>
+  <p>Police de caractères : DM Sans, licence SIL Open Font 1.1. Icônes : Solar, par 480 Design, licence <a href="https://creativecommons.org/licenses/by/4.0/" rel="noopener">CC BY 4.0</a>.<br>Fonds de carte : contours des départements et communes issus des données ouvertes d’Etalab (Licence Ouverte), via le dépôt france-geojson de Grégoire David.</p>
   <h2 class="h3">Données personnelles et cookies</h2>
   <p>Le traitement de vos données personnelles est décrit dans la <a href="/politique-de-confidentialite/">politique de confidentialité</a>.</p>`)}`;
     },

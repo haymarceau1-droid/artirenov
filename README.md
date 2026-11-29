@@ -61,3 +61,15 @@ Voir aussi [`CONTENU-A-VALIDER.md`](CONTENU-A-VALIDER.md).
 - Police : DM Sans (SIL OFL 1.1).
 - Icônes : Solar par 480 Design (CC BY 4.0) — https://creativecommons.org/licenses/by/4.0/
 - Site designé et réalisé par Oswald Solutions.
+
+## Cartes des zones d'intervention
+
+Les deux cartes (région Pays de la Loire, zoom sur Angers) sont des SVG générés : `src/partials/carte-pays-de-la-loire.svg` et `carte-angers.svg`.
+Pour les régénérer ou changer les communes mises en avant (`CENTRES` dans le script) :
+
+```
+python3 tools/make-map.py departements-pays-de-la-loire.geojson communes-pays-de-la-loire.geojson
+node build.mjs
+```
+
+Données : https://github.com/gregoiredavid/france-geojson (Licence Ouverte Etalab).
