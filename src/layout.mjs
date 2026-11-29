@@ -126,7 +126,15 @@ function footer() {
     </ul>
   </div>
   <p class="footer__word" aria-hidden="true">ARTIRENOV</p>
-  <div class="credit"><p>Site designé et réalisé par <a href="${SITE.credit.url}" rel="noopener">${SITE.credit.label}</a></p></div>
+  <div class="credit">
+    <div class="wrap credit__in">
+      <p class="credit__txt">Site designé et réalisé par</p>
+      <a class="credit__pill" href="${SITE.credit.url}" target="_blank" rel="noopener" aria-label="${SITE.credit.label} (nouvel onglet)">
+        <span class="credit__name">${SITE.credit.label}</span>
+        <span class="credit__dot">${icon('arrow-up-right')}</span>
+      </a>
+    </div>
+  </div>
 </footer>
 
 <div class="cookies" id="cookies" role="dialog" aria-modal="false" aria-labelledby="ck-title" hidden>
