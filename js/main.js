@@ -129,7 +129,14 @@
   const read = () => { try { return localStorage.getItem(KEY); } catch (_) { return null; } };
   const label = { accept: 'tout accepté', refuse: 'tout refusé' };
   const showState = () => { const el = $('#cookie-state'); if (el) el.textContent = label[read()] || 'aucun'; };
-  const save = (v) => { try { localStorage.setItem(KEY, v); } catch (_) {} cookies.hidden = true; showState(); };
+  const save = (v) => {
+    try { localStorage.setItem(KEY, v); } catch (_) {}
+    showState();
+    const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (reduce) { cookies.hidden = true; return; }
+    cookies.classList.add('is-out');
+    setTimeout(() => { cookies.hidden = true; cookies.classList.remove('is-out'); }, 380);
+  };
   cookies.hidden = !!read() || location.pathname.startsWith('/gestion-des-cookies');
   $$('[data-cookie]', cookies).forEach((b) => b.addEventListener('click', () => save(b.dataset.cookie)));
   $$('[data-cookie-set]').forEach((b) => b.addEventListener('click', () => save(b.dataset.cookieSet)));
