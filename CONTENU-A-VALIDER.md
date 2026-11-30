@@ -21,6 +21,12 @@ Les éléments ci-dessous n'ont pas pu être confirmés. Les passages surlignés
   Vérifier notamment « Normes incendie & PMR », « Restructuration de bâtiments » et les réponses de FAQ.
 - Pages `entreprise/*` : manière de travailler, recrutement (aucune offre publiée, candidature spontanée par e-mail).
 
+## Pages entreprise et équipe (relevées sur le site actuel)
+- Noms et fonctions des ~60 personnes (`src/data/equipe.mjs`) : liste à mettre à jour, accord de chacun pour la publication.
+- Portraits : non récupérés (initiales affichées à la place) ; à fournir, avec accord des personnes (droit à l’image).
+- Thibault Pinon (associé depuis 2019) figure dans le texte du site actuel mais pas dans ses listes : rôle exact à confirmer.
+- 16 expertises regroupées en 4 familles : regroupement proposé, à valider.
+
 ## À enrichir
 - Fiches projet (`src/data/projects.mjs`) : ajouter `intro`, `surface`, `duree`, `travaux: [...]`, et pour l'avant/après
   `avant: 'fichier.jpg'`, `apres: 'fichier.jpg'`. Les blocs s'affichent automatiquement dès que le champ existe.

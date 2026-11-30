@@ -1,5 +1,9 @@
 import { SITE } from '../site.mjs';
-import { icon, btn, pageHero, ctaBand, heroImg } from '../layout.mjs';
+import { icon, btn, pageHero, ctaBand, heroImg, esc } from '../layout.mjs';
+import { DIRECTION, POLES, EXPERTISES } from '../data/equipe.mjs';
+
+const initials = (n) => n.split(/[\s-]+/).filter(Boolean).slice(0, 2).map((w) => w[0]).join('').toUpperCase();
+const count = POLES.reduce((n, p) => n + p.members.length, 0);
 
 const T = [{ title: 'L’entreprise', url: '/entreprise/' }];
 const figures = `
@@ -30,6 +34,39 @@ ${heroImg('signature-detente-hd.jpg', 'Espace détente des bureaux Signature, am
   </div>
   <div class="wrap">${figures}</div>
 </section>
+<section class="section section--tight">
+  <div class="wrap grid-2 grid-2--top">
+    <h2 class="h2">Une histoire<br>qui continue.</h2>
+    <ol class="timeline">
+      <li><span class="timeline__y">${SITE.founded}</span><div><h3>Création d’Artirenov</h3><p>Alexandre Sion fonde Artirenov : une entreprise de rénovation et d’aménagement, avec un interlocuteur unique pour chaque projet.</p></div></li>
+      <li><span class="timeline__y">2019</span><div><h3>Thibault Pinon devient associé</h3><p>Il rejoint Alexandre Sion à la direction de l’entreprise.</p></div></li>
+      <li><span class="timeline__y">Aujourd’hui</span><div><h3>Plus de 50 artisans et collaborateurs</h3><p>Bureau d’études, architectes d’intérieur, ateliers de menuiserie et équipes de chantier travaillent ensemble depuis Trélazé.</p></div></li>
+    </ol>
+  </div>
+</section>
+<section class="section section--sand section--tight">
+  <div class="wrap grid-2 grid-2--top">
+    <div>
+      <p class="eyebrow">Patrimoine & confort</p>
+      <h2 class="h2" style="margin-top:12px">L’ancien et le neuf,<br>dans le même chantier.</h2>
+    </div>
+    <div class="prose">
+      <p class="statement statement--sm">Pierres apparentes, menuiseries traditionnelles, parquet massif en point de Hongrie : nous préservons ce qui fait le caractère d’un lieu. <span class="muted">Et nous y intégrons le confort d’aujourd’hui : domotique, éclairage, chauffage, et même ascenseur.</span></p>
+      <p>Les travaux se font dans l’ancien comme dans le neuf, de la maison de famille au plateau de bureaux.</p>
+    </div>
+  </div>
+</section>
+<section class="section section--tight" id="expertises">
+  <div class="wrap">
+    <div class="grid-2 grid-2--top">
+      <h2 class="h2">16 savoir-faire,<br>une seule entreprise.</h2>
+      <p class="lead">Chaque métier a sa propre équipe. Nous les coordonnons pour que le chantier avance sans temps mort.</p>
+    </div>
+    <div class="expertises">
+      ${EXPERTISES.map((g, gi) => `<section class="expertise" aria-labelledby="ex-${gi}"><h3 id="ex-${gi}">${esc(g.title)}</h3><ul>${g.items.map((i) => `<li>${esc(i)}</li>`).join('')}</ul></section>`).join('')}
+    </div>
+  </div>
+</section>
 <section class="section section--sand section--tight">
   <div class="wrap grid-2 grid-2--top">
     <h2 class="h2">Notre manière de travailler</h2>
@@ -46,7 +83,7 @@ ${heroImg('signature-detente-hd.jpg', 'Espace détente des bureaux Signature, am
     <div>
       <address class="addr">${SITE.address.street}<br>${SITE.address.zip} ${SITE.address.city}</address>
       <p class="lead" style="margin-top:16px">${SITE.hours}.</p>
-      <div class="page-hero__cta">${btn('Nous contacter', '/contact/', 'chat', 'outline')}${btn('Notre équipe', '/entreprise/equipe/', 'users', 'outline')}</div>
+      <div class="page-hero__cta">${btn('Nous contacter', '/contact/', 'chat', 'outline')}${btn('Notre équipe', '/entreprise/equipe/', 'users', 'outline')}${btn('Notre méthode', '/notre-methode/', 'arrow-right', 'outline')}</div>
     </div>
   </div>
 </section>
@@ -56,7 +93,7 @@ ${ctaBand()}`;
   {
     url: '/entreprise/equipe/',
     title: 'Notre équipe',
-    desc: 'L’équipe Artirenov : plus de 50 artisans et collaborateurs au service de vos projets de rénovation à Angers.',
+    desc: 'L’équipe Artirenov : direction, bureau d’études, électriciens, plombiers, menuisiers, peintres, maçons… plus de 50 artisans et collaborateurs à Angers.',
     hero: 'page',
     trail: [...T, { title: 'Notre équipe', url: '/entreprise/equipe/' }],
     render() {
@@ -69,6 +106,37 @@ ${heroImg('immeuble-centre-ville-hd.jpg', 'Plateau rénové dans un immeuble du 
     <div class="prose">
       <p class="statement statement--sm">Chaque chantier réunit plusieurs métiers. Artirenov les coordonne pour que vous n’ayez qu’une seule personne à qui parler, de la première visite à la remise des clés.</p>
       <div class="page-hero__cta">${btn('Rejoindre l’équipe', '/entreprise/recrutement/', 'users', 'primary')}${btn('Notre méthode', '/notre-methode/', 'arrow-right', 'outline')}</div>
+    </div>
+  </div>
+</section>
+<section class="section section--sand section--tight">
+  <div class="wrap">
+    <div class="grid-2 grid-2--top">
+      <h2 class="h2">Votre équipe<br>de rénovation.</h2>
+      <p class="lead">Alexandre Sion, fondateur, et son équipe de direction restent vos interlocuteurs tout au long du projet.</p>
+    </div>
+    <ul class="leaders">
+      ${DIRECTION.map((d) => `<li class="leader"><span class="avatar avatar--lg" aria-hidden="true">${initials(d.name)}</span><h3>${esc(d.name)}</h3><p class="leader__role">${esc(d.role)}</p>${d.note ? `<p class="muted">${esc(d.note)}</p>` : ''}</li>`).join('')}
+    </ul>
+  </div>
+</section>
+<section class="section section--tight" id="poles">
+  <div class="wrap">
+    <div class="grid-2 grid-2--top">
+      <h2 class="h2">Une équipe,<br>dix pôles.</h2>
+      <p class="lead">Du bureau d’études aux ateliers, chaque pôle réunit des professionnels qui travaillent main dans la main. Ouvrez un pôle pour découvrir ses membres.</p>
+    </div>
+    <div class="poles">
+      ${POLES.map((p, i) => `<details class="pole"${i === 0 ? ' open' : ''}><summary><span class="pole__t">${esc(p.title)}</span><span class="pole__n">${p.members.length} ${p.members.length > 1 ? 'personnes' : 'personne'}</span><span class="pole__i" aria-hidden="true">${icon('plus')}</span></summary><ul class="pole__list">${p.members.map(([n, r]) => `<li><span class="avatar" aria-hidden="true">${initials(n)}</span><span><strong>${esc(n)}</strong><br><span class="muted">${esc(r)}</span></span></li>`).join('')}</ul></details>`).join('')}
+    </div>
+  </div>
+</section>
+<section class="section section--sand section--tight">
+  <div class="wrap grid-2 grid-2--top">
+    <h2 class="h2">Travaillons<br>ensemble.</h2>
+    <div class="prose">
+      <p class="statement statement--sm">Un interlocuteur unique prend en charge l’ensemble des prestations, de l’étude à la livraison. <span class="muted">Parlez-nous de votre projet : nous revenons vers vous pour organiser une première visite.</span></p>
+      <div class="page-hero__cta">${btn('Prendre rendez-vous', '/contact/', 'chat', 'primary')}${btn('Voir nos réalisations', '/realisations/', 'images', 'outline')}</div>
     </div>
   </div>
 </section>
