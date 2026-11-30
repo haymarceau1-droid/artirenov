@@ -753,31 +753,46 @@ img.project__img{display:block;width:100%;height:auto;aspect-ratio:1920/900;obje
 /* Scène de chantier au-dessus du pied de page (aplat, couleur du footer) */
 .scene{display:block;line-height:0;background:var(--scene-bg,#fff);margin-bottom:-1px;pointer-events:none}
 .scene--sand{--scene-bg:var(--sand)}
-.scene__svg{display:block;width:100%;height:clamp(96px,11vw,150px);fill:var(--ink)}
-.scene .b{transform-box:fill-box}
-.scene .w{transform-box:view-box}
-.scene .lay{transform-box:fill-box}
-.scene .torso,.scene .armr,.scene .walkB{transform-origin:0 0}
-.scene .leg{transform-origin:0 -40px}
-.scene .torso{animation:bob 1.4s ease-in-out infinite}
-.scene .wA .armr{animation:place 2.4s ease-in-out infinite}
-.scene .wC .armr{animation:pick 2.6s ease-in-out infinite}
-.scene .wC .torso{animation:bend 2.6s ease-in-out infinite;transform-origin:0 -36px}
-.scene .wB .armr{transform:rotate(-70deg)}
-.scene .wB .leg.lega{animation:step 0.9s ease-in-out infinite}
-.scene .wB .leg.legb{animation:step 0.9s ease-in-out infinite reverse}
+.scene__svg{display:block;height:clamp(48px,5.5vw,75px);width:auto;max-width:100%;margin-inline:auto;fill:var(--ink)}
+.scene .b,.scene .lay{transform-box:fill-box}
+.scene .torso,.scene .uarm,.scene .farm,.scene .thigh,.scene .shin,.scene .walkB{transform-origin:0 0}
+/* A : pose les briques */
+.scene .wA .thigh.near{transform:rotate(-8deg)}.scene .wA .thigh.far{transform:rotate(8deg)}
+.scene .wA .shin.near{transform:rotate(10deg)}.scene .wA .shin.far{transform:rotate(-4deg)}
+.scene .wA .torso{animation:a-torso 2.4s ease-in-out infinite}
+.scene .wA .uarm{animation:a-uarm 2.4s ease-in-out infinite}
+.scene .wA .farm{animation:a-farm 2.4s ease-in-out infinite}
+.scene .wA .uarm.far{animation-delay:.05s}
+/* B : porte une brique en marchant */
 .scene .walkB{animation:walk 8s linear infinite}
+.scene .wB .thigh.near{animation:b-thigh .8s ease-in-out infinite}
+.scene .wB .thigh.far{animation:b-thigh .8s ease-in-out infinite reverse}
+.scene .wB .shin.near{animation:b-shin .8s ease-in-out infinite}
+.scene .wB .shin.far{animation:b-shin .8s ease-in-out infinite reverse}
+.scene .wB .torso{animation:b-torso .4s ease-in-out infinite}
+.scene .wB .uarm{transform:rotate(-55deg)}.scene .wB .farm{transform:rotate(-65deg)}
 .scene .wB .hb{animation:carry 8s linear infinite}
-.scene .wC .hb2{animation:carry2 2.6s ease-in-out infinite}
-.scene .wA .leg,.scene .wC .leg{transform:none}
-@keyframes bob{50%{transform:translateY(-1.5px)}}
-@keyframes place{0%,100%{transform:rotate(-30deg)}45%{transform:rotate(-120deg)}60%{transform:rotate(-125deg)}}
-@keyframes pick{0%,100%{transform:rotate(-10deg)}50%{transform:rotate(-60deg)}}
-@keyframes bend{0%,100%{transform:rotate(2deg)}50%{transform:rotate(16deg)}}
-@keyframes step{0%,100%{transform:rotate(-24deg)}50%{transform:rotate(24deg)}}
-@keyframes walk{0%,4%{transform:translateX(0) scaleX(-1)}46%,50%{transform:translateX(-170px) scaleX(-1)}50.01%,54%{transform:translateX(-170px) scaleX(1)}96%,100%{transform:translateX(0) scaleX(1)}}
-@keyframes carry2{0%,35%{opacity:0}50%,100%{opacity:1}}
+/* C : ramasse une brique au tas */
+.scene .wC .torso{animation:c-torso 2.8s ease-in-out infinite}
+.scene .wC .thigh.near{animation:c-thigh 2.8s ease-in-out infinite}.scene .wC .thigh.far{animation:c-thigh 2.8s ease-in-out infinite}
+.scene .wC .shin.near{animation:c-shin 2.8s ease-in-out infinite}.scene .wC .shin.far{animation:c-shin 2.8s ease-in-out infinite}
+.scene .wC .uarm{animation:c-uarm 2.8s ease-in-out infinite}
+.scene .wC .farm{animation:c-farm 2.8s ease-in-out infinite}
+.scene .wC .hb{animation:c-brick 2.8s ease-in-out infinite}
+@keyframes a-torso{0%,100%{transform:rotate(-2deg)}45%,60%{transform:rotate(7deg)}}
+@keyframes a-uarm{0%,100%{transform:rotate(-25deg)}45%,60%{transform:rotate(-105deg)}}
+@keyframes a-farm{0%,100%{transform:rotate(-55deg)}45%,60%{transform:rotate(-20deg)}}
+@keyframes b-thigh{0%,100%{transform:rotate(-28deg)}50%{transform:rotate(26deg)}}
+@keyframes b-shin{0%,100%{transform:rotate(6deg)}25%{transform:rotate(2deg)}50%{transform:rotate(8deg)}75%{transform:rotate(48deg)}}
+@keyframes b-torso{50%{transform:translateY(-1.6px) rotate(-2deg)}}
+@keyframes c-torso{0%,100%{transform:rotate(3deg)}45%,55%{transform:rotate(38deg)}}
+@keyframes c-thigh{0%,100%{transform:rotate(0)}45%,55%{transform:rotate(-34deg)}}
+@keyframes c-shin{0%,100%{transform:rotate(0)}45%,55%{transform:rotate(52deg)}}
+@keyframes c-uarm{0%,100%{transform:rotate(-30deg)}45%,55%{transform:rotate(-40deg)}}
+@keyframes c-farm{0%,100%{transform:rotate(-60deg)}45%,55%{transform:rotate(-10deg)}}
+@keyframes c-brick{0%,40%{opacity:0}55%,100%{opacity:1}}
+@keyframes walk{0%,4%{transform:translateX(0) scaleX(-1)}46%,50%{transform:translateX(-128px) scaleX(-1)}50.01%,54%{transform:translateX(-128px) scaleX(1)}96%,100%{transform:translateX(0) scaleX(1)}}
 @keyframes carry{0%,4%{opacity:1}46%{opacity:0}50%,96%{opacity:0}100%{opacity:1}}
+.scene .wA .hb{opacity:1}
 @media (prefers-reduced-motion:reduce){.scene *{animation:none!important}}
 .lay0{animation:lay0 12.0s linear infinite}@keyframes lay0{0%,8.3%{opacity:0;transform:translateY(-22px)}11.3%{opacity:1;transform:none}91%{opacity:1}96%,100%{opacity:0}}.lay1{animation:lay1 12.0s linear infinite}@keyframes lay1{0%,17.9%{opacity:0;transform:translateY(-22px)}20.9%{opacity:1;transform:none}91%{opacity:1}96%,100%{opacity:0}}.lay2{animation:lay2 12.0s linear infinite}@keyframes lay2{0%,27.5%{opacity:0;transform:translateY(-22px)}30.5%{opacity:1;transform:none}91%{opacity:1}96%,100%{opacity:0}}.lay3{animation:lay3 12.0s linear infinite}@keyframes lay3{0%,37.1%{opacity:0;transform:translateY(-22px)}40.1%{opacity:1;transform:none}91%{opacity:1}96%,100%{opacity:0}}.lay4{animation:lay4 12.0s linear infinite}@keyframes lay4{0%,46.7%{opacity:0;transform:translateY(-22px)}49.7%{opacity:1;transform:none}91%{opacity:1}96%,100%{opacity:0}}.lay5{animation:lay5 12.0s linear infinite}@keyframes lay5{0%,56.2%{opacity:0;transform:translateY(-22px)}59.2%{opacity:1;transform:none}91%{opacity:1}96%,100%{opacity:0}}.lay6{animation:lay6 12.0s linear infinite}@keyframes lay6{0%,65.8%{opacity:0;transform:translateY(-22px)}68.8%{opacity:1;transform:none}91%{opacity:1}96%,100%{opacity:0}}.lay7{animation:lay7 12.0s linear infinite}@keyframes lay7{0%,75.4%{opacity:0;transform:translateY(-22px)}78.4%{opacity:1;transform:none}91%{opacity:1}96%,100%{opacity:0}}.lay8{animation:lay8 12.0s linear infinite}@keyframes lay8{0%,85.0%{opacity:0;transform:translateY(-22px)}88.0%{opacity:1;transform:none}91%{opacity:1}96%,100%{opacity:0}}
-.scene--sand~*{}
