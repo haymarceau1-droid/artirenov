@@ -10,7 +10,7 @@ export const SITE = {
   address: { street: '50 rue des Perreyeux', zip: '49800', city: 'Trélazé' },
   founded: 2007,
   hours: 'Du lundi au vendredi', // à valider
-  credit: { label: 'Oswald Solutions', url: 'https://oswald-solutions.fr' },
+  credit: { label: 'Oswald Solutions', url: 'https://oswaldsolutions.fr' },
 };
 
 export const SERVICES = {

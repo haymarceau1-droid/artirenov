@@ -702,3 +702,11 @@ img.project__img{display:block;width:100%;height:auto;aspect-ratio:1920/900;obje
 @keyframes cookie-out{to{opacity:0;transform:translateY(32px)}}
 @media (max-width:760px){.cookies{left:12px;right:12px;width:auto;bottom:12px;padding:22px 20px;border-radius:0}.cookies h2{font-size:20px}.cookies__actions{flex-direction:column}.cookies__actions .btn{width:100%;flex:none;justify-content:space-between}}
 @media (prefers-reduced-motion:reduce){.cookies:not([hidden]),.cookies:not([hidden]) .cookies__wall rect,.cookies.is-out{animation:none!important}}
+
+/* Responsive : cibles tactiles ≥ 44 px et anti-débordement */
+@media (max-width:820px){
+  .footer__legal a,.footer__legal .linklike,.footer__big--sm,.infos--plain a,.footer a:not(.btn):not(.credit__pill){display:inline-flex;align-items:center;min-height:44px}
+  .footer__big--sm{display:flex}
+  .footer__legal ul{gap:4px 20px}
+}
+@media (max-width:760px){.project__img,.ph.project__img{min-height:0;width:100%;max-width:100%}}
