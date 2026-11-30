@@ -153,9 +153,9 @@ css=fix(css)
 
 base='''
 /* Scène de chantier au-dessus du pied de page (aplat, couleur du footer) — généré par tools/make-scene.py */
-.scene{display:block;line-height:0;background:var(--scene-bg,#fff);margin-bottom:-1px;pointer-events:none}
+.scene{display:block;line-height:0;background:var(--scene-bg,#fff);margin-bottom:-1px;pointer-events:none;padding-right:max(var(--pad),calc((100% - var(--max))/2 + var(--pad)))}
 .scene--sand{--scene-bg:var(--sand)}
-.scene__svg{display:block;height:clamp(48px,5.5vw,75px);width:auto;max-width:100%;margin-inline:auto;fill:var(--ink)}
+.scene__svg{display:block;height:clamp(48px,5.5vw,75px);width:auto;max-width:100%;margin-left:auto;fill:var(--ink)}
 .scene .b,.scene .lay{transform-box:fill-box}
 .scene .torso,.scene .uarm,.scene .farm,.scene .thigh,.scene .shin,.scene .walkB,.scene .turnA,.scene .bob{transform-origin:0 0}
 .scene .torso,.scene .uarm,.scene .farm,.scene .thigh,.scene .shin,.scene .bob,.scene .walkB,.scene .turnA{will-change:transform}
