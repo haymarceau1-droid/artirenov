@@ -1,4 +1,5 @@
 // Gabarit partagé : header, méga menu, menu mobile, footer, cookies, enveloppe HTML.
+import { readFileSync } from 'node:fs';
 import { SITE, SERVICES, LEGAL_LINKS, ZONES } from './site.mjs';
 import { PROJECTS, projectUrl, subtitle } from './data/projects.mjs';
 
@@ -156,6 +157,8 @@ ${page.url === '/contact/' ? '' : `<nav class="mbar" aria-label="Actions rapides
 }
 
 /* ---------------- Enveloppe HTML ---------------- */
+const SCENE = readFileSync(new URL('./partials/scene-chantier.svg', import.meta.url), 'utf8');
+
 export function layout(page, body, breadcrumb = []) {
   const url = SITE.url + page.url;
   const title = page.url === '/' ? page.title : `${page.title} — Artirenov`;
@@ -212,6 +215,7 @@ ${header(page)}
 <main id="contenu">
 ${body}
 </main>
+<div class="scene${body.includes('class="cta-band"') ? ' scene--sand' : ''}" aria-hidden="true">${SCENE}</div>
 ${footer(page)}
 <script src="/js/main.js" defer></script>
 </body>
