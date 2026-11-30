@@ -42,8 +42,8 @@ def arm(c,item=''):
 BR='<rect class="b hb" x="-8" y="10" width="26" height="12" rx="1.5"/>'
 TR='<path class="tw" d="M-2 15h18l-2 4h-14z"/>'
 def worker(c,item=''):
-    return (f'<g class="w {c}">{leg("far")}{arm("far")}{leg("near")}<g transform="translate(0 -44)"><g class="bob"><g class="torso">'
-            f'<rect x="-10.5" y="-35" width="21" height="38" rx="9"/><circle cx="1.5" cy="-44" r="8.6"/><path d="M-8 -47a10 10 0 0 1 20 0z"/><rect x="-10" y="-48" width="26" height="3.4" rx="1.7"/>{arm("near",item)}</g></g></g></g>')
+    return (f'<g class="w {c}">{leg("far")}{leg("near")}<g transform="translate(0 -44)"><g class="bob"><g class="torso">'
+            f'{arm("far")}<rect x="-10.5" y="-35" width="21" height="38" rx="9"/><circle cx="1.5" cy="-44" r="8.6"/><path d="M-8 -47a10 10 0 0 1 20 0z"/><rect x="-10" y="-48" width="26" height="3.4" rx="1.7"/>{arm("near",item)}</g></g></g></g>')
 WA=f'<g transform="translate(812 {G}) scale(-1 1)"><g class="turnA">{worker("wA",BR)}</g></g>'
 WB=f'<g transform="translate(1005 {G})"><g class="walkB">{worker("wB",BR)}</g></g>'
 WC=f'<g transform="translate(545 {G})">{worker("wC",TR)}</g>'
@@ -120,8 +120,8 @@ anims.append(f'.scene .wB .hb{{animation:bbrick {P}s linear infinite}}')
 # ---------- A : se retourne pour prendre la brique, se tourne vers le mur et la pose
 A('.turnA','turna',[(0,'transform:scaleX(1)'),(1.95,'transform:scaleX(1)'),(2.15,'transform:scaleX(-1)'),(2.6,'transform:scaleX(-1)'),(2.8,'transform:scaleX(1)')])
 A('.wA .torso','ator',[(0,R(-1)),(2.15,R(0)),(2.8,R(5)),(3.12,R(13)),(3.45,R(11)),(3.85,R(-1))])
-aun=[(0,-12),(2.1,-14),(2.35,-80),(2.5,-80),(2.8,-40),(3.12,-110),(3.45,-102),(3.85,-12)]
-afn=[(0,-22),(2.1,-22),(2.35,-8),(2.5,-8),(2.8,-62),(3.12,-14),(3.45,-8),(3.85,-22)]
+aun=[(0,-6),(2.1,-8),(2.35,-80),(2.5,-80),(2.8,-40),(3.12,-110),(3.45,-102),(3.85,-6)]
+afn=[(0,-10),(2.1,-10),(2.35,-8),(2.5,-8),(2.8,-62),(3.12,-14),(3.45,-8),(3.85,-10)]
 A('.wA .uarm.near','aun',[(t,R(v)) for t,v in aun]);A('.wA .farm.near','afn',[(t,R(v)) for t,v in afn])
 A('.wA .uarm.far','aun',[(t,R(v)) for t,v in aun],extra='animation-delay:-3.93s;');A('.wA .farm.far','afn',[(t,R(v)) for t,v in afn],extra='animation-delay:-3.93s;')
 A('.wA .thigh.near','athn',[(0,R(-8)),(3.12,R(-16)),(3.85,R(-8))]);A('.wA .thigh.far','athf',[(0,R(8)),(3.12,R(12)),(3.85,R(8))])
@@ -134,7 +134,7 @@ A('.wA .bob','breathe',[(0,'transform:translateY(0)'),(2,'transform:translateY(-
 S=2.0
 cun=[(0,-38),(1.0,-74),(2.0,-38)];cfn=[(0,-34),(1.0,-8),(2.0,-34)]
 A('.wC .uarm.near','cun',[(t,R(v)) for t,v in cun],dur=S);A('.wC .farm.near','cfn',[(t,R(v)) for t,v in cfn],dur=S)
-A('.wC .uarm.far','cun2',[(0,R(-8)),(1,R(-14)),(2,R(-8))],dur=S);A('.wC .farm.far','cfn2',[(0,R(-70)),(1,R(-62)),(2,R(-70))],dur=S)
+A('.wC .uarm.far','cun2',[(0,R(-34)),(1,R(-58)),(2,R(-34))],dur=S);A('.wC .farm.far','cfn2',[(0,R(-44)),(1,R(-20)),(2,R(-44))],dur=S)
 A('.wC .torso','ctor',[(0,R(5)),(1,R(11)),(2,R(5))],dur=S)
 A('.wC .thigh.near','cthn',[(0,R(-10)),(1,R(-14)),(2,R(-10))],dur=S);A('.wC .thigh.far','cthf',[(0,R(10)),(1,R(8)),(2,R(10))],dur=S)
 A('.wC .shin.near','csn',[(0,R(12)),(1,R(18)),(2,R(12))],dur=S);A('.wC .shin.far','csf',[(0,R(-6)),(1,R(-4)),(2,R(-6))],dur=S)
