@@ -236,6 +236,30 @@
     });
   }
 
+  /* Diaporama du hero : changement toutes les 5 s, pause au survol clavier/bouton, onglet masqué ou mouvement réduit */
+  (() => {
+    const box = document.querySelector('[data-hero-slides]');
+    if (!box) return;
+    const slides = [...box.querySelectorAll('.hero__slide')];
+    const btn = document.querySelector('[data-hero-pause]');
+    if (slides.length < 2 || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    let i = 0, timer = 0, paused = false;
+    const show = (n) => { slides[i].classList.remove('is-active'); i = n % slides.length; slides[i].classList.add('is-active'); };
+    const preload = (n) => { const im = slides[n % slides.length]; if (im.loading === 'lazy') im.loading = 'eager'; };
+    const tick = () => { preload(i + 2); show(i + 1); };
+    const start = () => { stop(); if (!paused && !document.hidden) timer = setInterval(tick, 5000); };
+    const stop = () => { clearInterval(timer); timer = 0; };
+    preload(1);
+    document.addEventListener('visibilitychange', start);
+    if (btn) btn.addEventListener('click', () => {
+      paused = !paused;
+      btn.setAttribute('aria-pressed', String(paused));
+      btn.setAttribute('aria-label', paused ? 'Relancer le diaporama' : 'Mettre en pause le diaporama');
+      start();
+    });
+    setTimeout(start, 2600); // après l'entrée du hero
+  })();
+
   /* Parallaxe douce : hero et bandeau plein écran */
   const hero = document.querySelector('.hero__media');
   const band = document.querySelector('.band .ph');
